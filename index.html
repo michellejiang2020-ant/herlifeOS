@@ -13,6 +13,8 @@
   
   <!-- 1. 采用无拦截风险、全球极速 CDN 的静态 Tailwind CSS 样式表，彻底解决 iOS Safari 脚本封杀导致的白屏 -->
   <link rel="stylesheet" href="style.css">
+  <!-- 自测题标题用的自托管思源宋体（只含 600 字重，按需下载字形分片），保证 iPhone / 安卓 / Windows 显示一致 -->
+  <link rel="stylesheet" href="quiz-font.css">
   
   <!-- 2. 挂载 Alpine.js 用于交互 (带 defer 按序延迟启动) -->
   
@@ -97,6 +99,8 @@
       .cb-c2{border-top:0;border-left:1px dashed #DCCDBF;font-size:16px;letter-spacing:.06em;}
       .cb-t{font-size:14.5px;}
     }
+    /* 自测题标题：固定用自托管的 Noto Serif SC。原来的字体栈在 iPhone 上会落到日文明朝体（Hiragino Mincho），简体字缺字时又跳回苹方，导致同一句里字体混杂 */
+    h2.quiz-title{font-family:'Noto Serif SC','Songti SC','STSong',serif !important;font-weight:600 !important;}
     /* 三次人生升级卡片质感 */
     .upgrade-card{cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .45s ease, background-color .45s ease;}
     .upgrade-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 8%,#C5A880 50%,transparent 92%);opacity:0;transition:opacity .45s ease;}
@@ -923,7 +927,7 @@
                       <div class="mb-10 space-y-4">
                           <span class="inline-block px-4 py-1.5 bg-[#FAF5EE] text-custom-accent text-xs sm:text-sm tracking-widest rounded-full font-bold uppercase" x-text="q.category"></span>
                           <!-- 提问大字：极致柔和清晰的深咖字，无任何斜体 -->
-                          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-serif text-custom-primary leading-relaxed font-semibold animate-fadeIn" x-text="q.text"></h2>
+                          <h2 class="quiz-title text-2xl sm:text-3xl lg:text-4xl font-serif text-custom-primary leading-relaxed font-semibold animate-fadeIn" x-text="q.text"></h2>
                           <!-- “同行者”悄悄话：移除了所有斜体，字迹不歪斜，边缘清晰锐利 -->
                           <p class="text-[14px] sm:text-base lg:text-lg text-custom-primary-light leading-relaxed bg-[#FAF5EE]/40 px-5 py-4 rounded-[20px] border border-[#FAF5EE]/60 shadow-sm animate-fadeIn" x-text="'💡 ' + q.hint"></p>
                       </div>
@@ -978,7 +982,7 @@
               <div class="mb-10">
                   <div class="w-16 h-16 bg-[#FAF5EE] rounded-full flex items-center justify-center mx-auto mb-5 text-3xl shadow-sm" x-text="analysisResult.typeIcon"></div>
                   <p class="eyebrow-line text-xs tracking-[0.25em] text-custom-accent uppercase font-semibold mb-3">Her Life OS · 人生系统觉察报告</p>
-                  <h2 class="text-3xl sm:text-4xl font-serif text-custom-primary font-semibold" x-text="analysisResult.typeName"></h2>
+                  <h2 class="quiz-title text-3xl sm:text-4xl font-serif text-custom-primary font-semibold" x-text="analysisResult.typeName"></h2>
                   <p class="text-sm sm:text-base text-custom-primary-light mt-4 leading-relaxed max-w-md mx-auto" x-text="analysisResult.summary"></p>
                   <!-- 截图提醒（样式写在元素上：style.css 已精简过，新 class 可能不在里面） -->
                   <p style="margin:20px auto 0;max-width:28rem;padding:10px 16px;border:1px solid rgba(197,168,128,.45);border-radius:14px;background:#FAF5EE;font-size:13px;line-height:1.8;color:#8A6D47">📸 请截图保存这份结果。加入会员后，第一次登录时会请你选出自己的测评类型。</p>
