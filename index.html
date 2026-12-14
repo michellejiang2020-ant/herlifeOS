@@ -204,137 +204,54 @@
     quizKeyMap: { inner: '内在系统', path: '路径系统', safety: '安全系统' },
     analysisResult: { typeName: '', typeIcon: '', summary: '', body: '', invite: '' },
     
-    // 经过柔化重塑、充满温度的 20 题温润觉察题库
+    // 20 题场景版题库（2026-12 定稿，Maggie / Michelle 修订）。
+    // 每题描述一个具体场景，按事实作答。reverse: true 为反向题，得分 = 6 − 所选刻度；
+    // 换算后所有题都是得分越高越稳，系统得分率与结果判定不变。出题顺序每次开始自测时随机打乱。
     questions: [
         // ==================== 内在系统 (inner: 7题) ====================
-        { 
-            text: '在独处或闲下来的时候，我能安享片刻的平静，而不会总觉得有股焦虑催着自己去忙点什么。', 
-            hint: '是否一停下来不忙碌，就会产生“虚度光阴”的自责与负罪感？',
-            type: 'inner', 
-            category: '内在感知' 
-        },
-        { 
-            text: '当情绪低落或波动时，我能温柔地抱抱自己，而不是责怪自己“太敏感”或“不够坚强”。', 
-            hint: '情绪低落时，习惯性选择理智压抑、逃避它，或者责备自己不够坚强。',
-            type: 'inner', 
-            category: '情绪自洽' 
-        },
-        { 
-            text: '面对身边的声音、期待或评判，我有一道温和的保护网，不太会轻易怀疑自己的价值。', 
-            hint: '经常因为伴侣、同事或老板的一句负面反馈，陷入整天的自我反省与心神内耗。',
-            type: 'inner', 
-            category: '心理边界' 
-        },
-        { 
-            text: '在感到累的时候，我能坦然、不带负罪感地拒绝一些请求，不再为了“懂事”一味迁就别人。', 
-            hint: '即使已经精疲力竭，在面对无理要求时，也会因为面子或责任勉强答应、事后后悔。',
-            type: 'inner', 
-            category: '自我主权' 
-        },
-        { 
-            text: '如果生活突然出现意外、计划被打乱，我能允许自己先有个缓冲，然后慢慢找回生活的呼吸感。', 
-            hint: '哪怕遇到一个非常微小的突发插曲，你整周的精神和生活秩序都会随之脱轨吗？',
-            type: 'inner', 
-            category: '系统弹性' 
-        },
-        { 
-            text: '我生命里有属于自己的“安全树屋”——哪怕只是一个小小爱好，能让系统真正蓄满电力。', 
-            hint: '你是否拥有不带任何目的、单纯因为自我喜悦而呼吸和放松的时间？',
-            type: 'inner', 
-            category: '能量补给' 
-        },
-        { 
-            text: '当身体发出疲惫、紧绷的信号时，我能坦然地允许自己按下暂停键好好休息，不觉得这是“偷懒”。', 
-            hint: '失眠频发、肩颈酸痛，但你依然对自己说“咬牙撑住，忙完这段时间再说”。',
-            type: 'inner', 
-            category: '身心链接' 
-        },
-        
+        { id: 1, text: '难得空出一个下午，我躺着休息，心里却会冒出“是不是该去做点正事”的念头。', reverse: true, type: 'inner', category: '内在感知' },
+        { id: 2, text: '为一件小事难过的时候，我会在心里对自己说“这点事至于吗”。', reverse: true, type: 'inner', category: '情绪自洽' },
+        { id: 3, text: '被领导或家人说了一句不中听的话，到了晚上我还会在脑子里一遍遍回放。', reverse: true, type: 'inner', category: '心理边界' },
+        { id: 4, text: '明明已经很累了，别人来找我帮忙，我还是会下意识地答应。', reverse: true, type: 'inner', category: '自我主权' },
+        { id: 5, text: '原本安排好的事突然被打乱，接下来一整天我都心烦意乱，做什么都不在状态。', reverse: true, type: 'inner', category: '系统弹性' },
+        { id: 6, text: '想放松的时候，结果拿起了手机，刷了很久，刷完反而更累。', reverse: true, type: 'inner', category: '能量补给' },
+        { id: 7, text: '身体已经在提醒我（睡不好、肩颈发僵、嗓子疼），我还是会想“忙完这阵再说”。', reverse: true, type: 'inner', category: '身心链接' },
         // ==================== 路径系统 (path: 7题) ====================
-        { 
-            text: '我对未来 3-5 年的生活状态，有比较清晰的想象和可落地的计划。', 
-            hint: '你是否感觉一直在被生活拖着走、被动“应答”生活，而缺乏掌控方向的踏实感？',
-            type: 'path', 
-            category: '成长愿景' 
-        },
-        { 
-            text: '在现在的日常里，我能隐约感受到自我的成长和内在价值，而不仅是机械地在打卡上班。', 
-            hint: '每天都在从事可复制、机械式的空转劳作，内心逐渐被无意义感吞噬、感到疲惫。',
-            type: 'path', 
-            category: '智性成长' 
-        },
-        { 
-            text: '除了手头的主线工作，我内心也渴望、或正在尝试摸索一些真正有热情、能长期生长的“小可能”。', 
-            hint: '想过开辟新可能，但常因“不知能做什么、怕走错路、没有精力”而停在原地。',
-            type: 'path', 
-            category: '第二曲线' 
-        },
-        { 
-            text: '面对年龄压力或各种社会竞争，我内心深处依然保有一份底气，相信自己独特的、带不走的核心特质。', 
-            hint: '对未来的变数感到极度焦虑，总觉得缺乏一项“随身携带、不依附平台”的核心手艺。',
-            type: 'path', 
-            category: '核心能力' 
-        },
-        { 
-            text: '在被琐事填满的生活中，我依然能为自己保留哪怕一小段不被打扰的时光，用来吸收新知或静静思考。', 
-            hint: '整天被工作群组和零散家务压榨干所有精力，根本抽不出半个小时进行高质量的自我迭代。',
-            type: 'path', 
-            category: '精力隔离' 
-        },
-        { 
-            text: '我身边的朋友和社交圈，能带给我温和的滋养和有深度的交流，而不是让我在聚会完反而更觉累心。', 
-            hint: '社交常常沦为无止境的八卦、攀比或低能倾听，聚会结束后反而倍感空虚。 ',
-            type: 'path', 
-            category: '成长圈层' 
-        },
-        { 
-            text: '在面对人生中重要的关口时，我能够静下心来听一听内在的声音，做出真正不违背自己心愿的选择。', 
-            hint: '换工作、买房、结婚...每一次选择，是因为“大家都是这样”，还是出自你心？',
-            type: 'path', 
-            category: '决策主权' 
-        },
-        
+        { id: 8, text: '如果有人问我“三年后想过什么样的生活”，我很难给出一个具体的回答。', reverse: true, type: 'path', category: '成长愿景' },
+        { id: 9, text: '回想最近半年，要说出一件自己比以前做得更好的事，我得想很久。', reverse: true, type: 'path', category: '智性成长' },
+        { id: 10, text: '过去三个月里，我为一个自己感兴趣的新方向花过时间或钱，比如上了一门课、做了一个小尝试。', reverse: false, type: 'path', category: '第二曲线' },
+        { id: 11, text: '想到换工作，我的第一反应是：除了现在这份工作，我好像也不会别的。', reverse: true, type: 'path', category: '核心能力' },
+        { id: 12, text: '过去一周里，除了工作、家务和照顾别人，我几乎没有一段完全属于自己的时间。', reverse: true, type: 'path', category: '精力隔离' },
+        { id: 13, text: '我身边虽然有可以一起吃饭聊天的朋友，却很少有人可以和我交流那些自己真正关心的事情。', reverse: true, type: 'path', category: '成长圈层' },
+        { id: 14, text: '回想最近一次重要的选择（换工作、搬家、结婚等），我先去想家人会怎么想、别人会怎么看，却很少先问问自己到底想要什么。', reverse: true, type: 'path', category: '决策主权' },
         // ==================== 安全系统 (safety: 6题) ====================
-        { 
-            text: '对于自己的财务状况，我心里有一本清爽的账，清楚知道自己手里握着多少底牌、每月流入流出多少。', 
-            hint: '潜意识有些害怕看账单，对具体开支和储蓄增减缺乏精准规划，选择闭上眼模糊应付。',
-            type: 'safety', 
-            category: '财务觉知' 
-        },
-        { 
-            text: '即使当前的收入被迫按下暂停，我拥有的备用保障，也足够支撑我过好接下来半年体面、温饱的生活。', 
-            hint: '一旦工作停摆、项目中止，存款数字带来的恐慌是否会让你立刻感到无法呼吸？',
-            type: 'safety', 
-            category: '风险冗余' 
-        },
-        { 
-            text: '我为自己或家庭构建了最基础的安全防护（比如合理的健康险或流动资产），能够从容面对可能的变故。', 
-            hint: '内心总是害怕生病，害怕自己发生变故后会拖累家庭，却因为拖延没有做出科学规划。',
-            type: 'safety', 
-            category: '底层防线' 
-        },
-        { 
-            text: '我与物质的关系是放松而理智的，极少在心情沮丧或焦虑时，通过报复性消费来释放压力。', 
-            hint: '工作委屈、深夜难受时，总想通过报复性买贵衣服、海量网购或暴饮暴食来寻找代偿。',
-            type: 'safety', 
-            category: '消费哲学' 
-        },
-        { 
-            text: '在面对重要、或大额的财务分配决策时，我能够坦诚表达内心主张，拥有一份平等的、说“无悔决策”的底气。', 
-            hint: '因为经济权相对缺失或让渡，在面临财务主张时常感到底气不足、习惯妥协迁就。',
-            type: 'safety', 
-            category: '物质底牌' 
-        },
-        { 
-            text: '账户里存留的数字和安全壁垒，能带给我安然入睡的定力，不会经常为未来的生活感到恐慌不安。', 
-            hint: '经常因数字没达到期望而产生匮乏感，甚至无法安然入睡，对衰老或意外始终感到惊恐。',
-            type: 'safety', 
-            category: '财务心理' 
-        }
+        { id: 15, text: '上个月大概花了多少钱，我不用翻账单也能说出个八九不离十。', reverse: false, type: 'safety', category: '财务觉知' },
+        { id: 16, text: '如果下个月起没了收入，光靠存款，我撑不了半年。', reverse: true, type: 'safety', category: '风险冗余' },
+        { id: 17, text: '如果明天生病住院，我说不清自己有哪些保险能报、费用要从哪笔钱里出。', reverse: true, type: 'safety', category: '底层防线' },
+        { id: 18, text: '心情不好的时候，我会打开购物软件，买下原本没打算买的东西。', reverse: true, type: 'safety', category: '消费哲学' },
+        { id: 19, text: '涉及大笔花钱的决定（买房、买车、给家里出钱），我有不同想法时，常常没说出口，就按别人的意思办了。', reverse: true, type: 'safety', category: '物质底牌' },
+        { id: 20, text: '睡前或一个人的时候，我会突然为将来的钱担心起来。', reverse: true, type: 'safety', category: '财务心理' }
     ],
 
-    nextQuiz(score, type) {
-        this.quizAnswers[this.quizIndex] = { score, type };
+    startQuiz() {
+        // 每次开始自测都把 20 题随机打乱（Fisher-Yates），计分按题目所属系统汇总，与顺序无关
+        let qs = this.questions.slice();
+        for (let i = qs.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [qs[i], qs[j]] = [qs[j], qs[i]];
+        }
+        this.questions = qs;
+        this.viewMode = 'quiz';
+        this.quizIndex = 0;
+        this.quizFinished = false;
+        this.quizAnswers = [];
+        this.quizScores = { inner: 0, path: 0, safety: 0 };
+        window.scrollTo(0, 0);
+    },
+    nextQuiz(choice, q) {
+        // choice 是读者选的刻度（1 完全不符合 … 5 非常符合）；反向题换算成 6 − choice
+        let score = q.reverse ? 6 - choice : choice;
+        this.quizAnswers[this.quizIndex] = { choice, score, type: q.type };
         if (this.quizIndex < this.questions.length - 1) {
             this.quizIndex++;
         } else {
@@ -374,7 +291,7 @@
         let vals = [pct.inner, pct.path, pct.safety];
         let spread = Math.max(vals[0], vals[1], vals[2]) - Math.min(vals[0], vals[1], vals[2]);
 
-        // 总体题均分 = 三系统总得分 / 总题数（20）。正向计分，越同意分越高，已核对无反向题。
+        // 总体题均分 = 三系统总得分 / 总题数（20）。得分已在 nextQuiz 中按正向／反向换算，越高越稳。
         let totalScore = this.quizScores.inner + this.quizScores.path + this.quizScores.safety;
         let totalItems = this.quizCountMap.inner + this.quizCountMap.path + this.quizCountMap.safety;
         let avgScore = totalScore / totalItems;
@@ -556,7 +473,7 @@
 
             <div class="pt-2">
               <button 
-                @click="viewMode = 'quiz'; quizIndex = 0; quizFinished = false; quizAnswers = []; quizScores = { inner: 0, path: 0, safety: 0 }; window.scrollTo(0,0)"
+                @click="startQuiz()"
                 class="group bg-custom-primary text-white px-10 py-4 rounded-full text-sm tracking-widest font-medium hover:bg-black transition-all duration-300 shadow-md inline-flex items-center justify-center space-x-2 cursor-pointer focus:outline-none"
               >
                 <span>开启我的觉察之旅</span>
@@ -593,7 +510,7 @@
               如果你愿意，不妨花 5 分钟时间，<br class="hidden sm:inline"/>给自己一次重新认识自己的机会。<br/>看看此刻的自己，正处于怎样的人生状态。
             </p>
             <button 
-              @click="viewMode = 'quiz'; quizIndex = 0; quizFinished = false; quizAnswers = []; quizScores = { inner: 0, path: 0, safety: 0 }; window.scrollTo(0,0)"
+              @click="startQuiz()"
               class="bg-custom-primary text-white px-10 py-4 rounded-full text-sm tracking-widest font-medium hover:bg-black transition-all duration-300 shadow-md inline-flex items-center space-x-2 cursor-pointer"
             >
               <span>开启我的觉察之旅</span>
@@ -917,7 +834,7 @@
 
           <!-- 答题卡片容器 -->
           <div class="relative min-h-[480px]">
-              <template x-for="(q, index) in questions" :key="index">
+              <template x-for="(q, index) in questions" :key="q.id">
                   <div x-show="quizIndex === index" 
                        x-transition:enter="quiz-card opacity-0 translate-x-12"
                        x-transition:enter-end="opacity-100 translate-x-0"
@@ -929,24 +846,24 @@
                           <!-- 提问大字：极致柔和清晰的深咖字，无任何斜体 -->
                           <h2 class="quiz-title text-2xl sm:text-3xl lg:text-4xl font-serif text-custom-primary leading-relaxed font-semibold animate-fadeIn" x-text="q.text"></h2>
                           <!-- “同行者”悄悄话：移除了所有斜体，字迹不歪斜，边缘清晰锐利 -->
-                          <p class="text-[14px] sm:text-base lg:text-lg text-custom-primary-light leading-relaxed bg-[#FAF5EE]/40 px-5 py-4 rounded-[20px] border border-[#FAF5EE]/60 shadow-sm animate-fadeIn" x-text="'💡 ' + q.hint"></p>
+                          <p x-show="q.hint" class="text-[14px] sm:text-base lg:text-lg text-custom-primary-light leading-relaxed bg-[#FAF5EE]/40 px-5 py-4 rounded-[20px] border border-[#FAF5EE]/60 shadow-sm animate-fadeIn" x-text="'💡 ' + q.hint"></p>
                       </div>
 
                       <!-- 刻度分值选择区域 (1-5) -->
                       <div class="grid grid-cols-5 gap-2 sm:gap-4 pt-4">
                           <template x-for="score in [1,2,3,4,5]">
-                              <button @click="nextQuiz(score, q.type)" 
+                              <button @click="nextQuiz(score, q)" 
                                       class="group flex flex-col items-center space-y-3.5 focus:outline-none cursor-pointer">
                                   <!-- 动效按键：选中时采用浅沙金色柔和背景高亮，非选中状态也保持清晰深色字 -->
                                   <div class="w-full aspect-square min-h-[52px] sm:min-h-[64px] rounded-[20px] border flex items-center justify-center text-lg sm:text-2xl font-serif transition-all duration-300 group-hover:scale-105 active:scale-95 shadow-sm"
-                                       :class="quizAnswers[quizIndex] && quizAnswers[quizIndex].score === score 
+                                       :class="quizAnswers[quizIndex] && quizAnswers[quizIndex].choice === score 
                                                ? 'bg-custom-accent-light-trans text-custom-primary border-custom-accent font-bold ring-2 ring-custom-accent/40 shadow-inner' 
                                                : 'border-custom-accent-trans text-custom-primary hover:bg-custom-accent-trans bg-white/60'"
                                        x-text="score"></div>
                                   <!-- 常亮辅助标识：高对比度中灰色标签 -->
-                                  <span class="text-[11px] sm:text-sm tracking-tighter text-custom-primary-light font-medium opacity-85 transition-all" 
-                                        :class="quizAnswers[quizIndex] && quizAnswers[quizIndex].score === score ? 'opacity-100 font-bold text-accent-dark' : ''"
-                                        x-text="score === 1 ? '极其不符' : (score === 5 ? '非常符合' : '')"></span>
+                                  <span class="text-[10px] sm:text-sm tracking-tighter whitespace-nowrap text-center text-custom-primary-light font-medium opacity-85 transition-all" 
+                                        :class="quizAnswers[quizIndex] && quizAnswers[quizIndex].choice === score ? 'opacity-100 font-bold text-accent-dark' : ''"
+                                        x-text="['完全不符合', '不太符合', '一半一半', '比较符合', '非常符合'][score - 1]"></span>
                               </button>
                           </template>
                       </div>
