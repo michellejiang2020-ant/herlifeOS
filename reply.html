@@ -248,6 +248,18 @@ function render() {
   document.getElementById('app').innerHTML = h;
 }
 
+// 星光课堂的思考题答案（会员边听课边写，自动保存）。只读
+function answersBox(m) {
+  var list = (m.answers || []).filter(function (x) { return x.a && x.a.some(function (t) { return t; }); });
+  if (!list.length) return '';
+  return '<div class="box"><div class="sub" style="margin:0 0 8px">星光课堂思考题答案（只有三位领航员能看到）</div>' + list.map(function (x) {
+    return '<div style="margin-bottom:12px"><div class="mname">' + esc(x.title || x.courseId) + ' <span class="sub" style="font-size:11px">· 最后修改 ' + when(x.updatedAt) + '</span></div>' +
+      (x.questions || []).map(function (q, i) {
+        return x.a[i] ? '<div class="sub" style="margin:8px 0 2px">' + (i + 1) + '. ' + esc(q) + '</div><div class="letter" style="margin:0"><div class="txt">' + esc(x.a[i]) + '</div></div>' : '';
+      }).join('') + '</div>';
+  }).join('') + '</div>';
+}
+
 function renderMember(m) {
   var st = m.status, d = S.draft[m.code] || '';
   var h = '<button class="back" data-a="close">← 返回列表</button>' +
@@ -283,6 +295,7 @@ function renderMember(m) {
     h += '<div class="box"><div class="sub" style="margin:0 0 8px">最近的今日星情（供回信时参考）</div>' +
       m.moods.map(function (x) { return '<div class="mood">第 ' + x.day + ' 天 ·「' + esc(x.card) + '」' + esc(x.text) + '</div>'; }).join('') + '</div>';
   }
+  h += answersBox(m);
   h += '<div class="box">';
   if (!m.letters.length) h += '<div class="sub">还没有来信。</div>';
   m.letters.forEach(function (l) {

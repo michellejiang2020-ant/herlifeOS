@@ -99,6 +99,15 @@ audio{display:block;width:100%;margin:4px 0}
 .acover{display:block;width:100%;border-radius:10px;margin-bottom:8px}
 .soon{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:10px;border:1px dashed var(--line2);font-size:12px;color:var(--hint)}
 .crow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.qa{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.qa .qahead{font-family:'Noto Serif SC',serif;font-size:13px;color:var(--ink);letter-spacing:.08em}
+.qa .qnote{font-size:11px;color:var(--hint);font-weight:300;line-height:1.8;margin:4px 0 6px}
+.qa .q{font-size:12.5px;color:var(--ink2);line-height:1.8;margin:12px 0 6px}
+.qa .q b{font-weight:500;color:var(--accent);margin-right:4px}
+.qa .ta{min-height:76px;overflow:hidden}
+.qa .ro{font-size:12.5px;color:var(--ink2);line-height:1.9;font-weight:300;white-space:pre-wrap;word-break:break-word;border-left:2px solid var(--line);padding-left:10px}
+.qstat{font-size:11px;color:var(--hint);font-weight:300;margin-top:8px;min-height:16px}
+.qstat.bad{color:var(--warn)}
 .locked{font-size:12px;color:var(--hint);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:4px;line-height:1.8}
 
 .cards{display:flex;gap:10px;justify-content:center}
@@ -208,6 +217,9 @@ var MILESTONES = [
   { day: 360, color: '#E8C97A', story: '陪伴满一年，开出一朵金色的花' }
 ];
 
+// 思考题：每题最多写多少字（和云函数保持一致）
+var ANS_MAX = 3000;
+
 var DAILY = 3;   // 今日星情、星际信箱每天各 3 条（和云函数保持一致）
 
 // 首次登录的两题（选项和云函数 QUIZ_TYPES / FOUNDERS 保持一致）
@@ -233,10 +245,10 @@ if (window.HLOS_API) CONFIG.API_BASE = window.HLOS_API;   // 仅供测试
 var PREVIEW = !CONFIG.API_BASE || /[?&]preview=1/.test(location.search);
 
 var HLOS_Store = (function () {
-  function cloud(action, payload) {
+  function cloud(action, payload, keepalive) {
     var body = Object.assign({ action: action }, payload || {});
     return fetch(CONFIG.API_BASE, {
-      method: 'POST',
+      method: 'POST', keepalive: !!keepalive,   // keepalive：关页面时也能把最后一次保存发出去
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 用 text/plain 避免跨域预检
       body: JSON.stringify(body)
     }).then(function (r) {
@@ -250,7 +262,8 @@ var HLOS_Store = (function () {
   // ---- 预览模式：在浏览器里模拟云函数 ----
   var PREVIEW_COURSES = [
     { id: 'm1-w1', month: 1, week: 1, founder: 'Maggie', track: '内在系统', title: '内在系统 第1站', video: '', cover: 'images/planet/cover-m1-w1.jpg', hasPdf: false },
-    { id: 'm1-w2', month: 1, week: 2, founder: 'Michelle', track: '路径系统', title: '路径系统 第1站', video: 'images/Videos4intro.mp4', cover: 'images/planet/cover-m1-w2.jpg', hasPdf: true },
+    { id: 'm1-w2', month: 1, week: 2, founder: 'Michelle', track: '路径系统', title: '路径系统 第1站', video: 'images/Videos4intro.mp4', cover: 'images/planet/cover-m1-w2.jpg', hasPdf: true,
+      questions: ['（预览用示例题）回想一下：最近一次让你犹豫的职业选择是什么？', '（预览用示例题）如果你选了相反的那条路，谁会失望？'] },
     { id: 'm1-w3', month: 1, week: 3, founder: 'Moe', track: '安全系统', title: '安全系统 第1站', video: '', cover: 'images/planet/cover-m1-w3.jpg', hasPdf: false },
     { id: 'm1-w4', month: 1, week: 4, founder: '三人对谈', track: '对谈', title: '三人对谈 第1站', video: '', hasPdf: false }
   ];
@@ -272,7 +285,7 @@ var HLOS_Store = (function () {
       status: st,
       courses: st.active ? PREVIEW_COURSES.filter(function (c) { return c.month <= st.month; }) : [],
       nextMonthAt: st.active && month < dur ? addMonths(start, month) : '',
-      events: d.events || [], letters: d.letters || [],
+      events: d.events || [], letters: d.letters || [], answers: d.answers || {},
       mailLeftToday: DAILY - (d.letters || []).filter(function (l) { return l.from === 'member' && l.date === t; }).length,
       moodLeftToday: DAILY - (d.events || []).filter(function (e) { return e.type === 'mood' && e.date === t; }).length
     };
@@ -339,6 +352,14 @@ var HLOS_Store = (function () {
     else if (action === 'previewReply') {
       d.letters.push({ from: 'Maggie', text: '收到你的信了。（这是预览模式里的模拟回信，正式版由三位星际领航员亲自回复。）', day: s.status.day, date: s.status.today, createdAt: Date.now() });
     }
+    else if (action === 'saveAnswers') {
+      var qc = PREVIEW_COURSES.filter(function (x) { return x.id === p.courseId && x.month <= s.status.month; })[0];
+      if (!qc || !qc.questions) return fail('这节课没有思考题');
+      var now = Date.now();
+      d.answers = d.answers || {};
+      d.answers[qc.id] = { title: qc.title, questions: qc.questions.slice(), a: qc.questions.map(function (_, i) { return String((p.answers || [])[i] || '').slice(0, ANS_MAX); }), updatedAt: now };
+      save(d); return Promise.resolve({ ok: true, updatedAt: now });
+    }
     else if (action === 'getPdf') { return Promise.resolve({ url: 'images/wechat-qr-b612.png' }); }
     save(d); return Promise.resolve(state(d));
   }
@@ -351,7 +372,7 @@ var HLOS_Store = (function () {
   }
   return {
     mode: PREVIEW ? 'preview' : 'cloud',
-    call: function (action, payload) { return PREVIEW ? preview(action, payload) : cloud(action, payload); },
+    call: function (action, payload, keepalive) { return PREVIEW ? preview(action, payload) : cloud(action, payload, keepalive); },
     get token() { return ls(PREVIEW ? 'hlos_token_preview' : 'hlos_token'); },
     set token(v) { ls(PREVIEW ? 'hlos_token_preview' : 'hlos_token', v); },
     getSeen: function (code) { return +ls('hlos_seen_' + code) || 0; },
@@ -494,9 +515,9 @@ function viewRegister() {
 }
 
 // 首次注册要同意的《会员须知》。改了内容就把 TERMS_VER 换成新日期，云函数会把会员同意的版本记下来。
-var TERMS_VER = '2026-11-20';
+var TERMS_VER = '2026-12-19';
 var TERMS = [
-  ['你的信息是安全的', '在这里你只需要留一个邮箱。不用告诉我们你是谁、电话多少、住在哪。你的密码我们也看不到。你写下的心情和信，只有我们三个人会读，不会给任何人看。哪天想删掉，说一声就好。'],
+  ['你的信息是安全的', '在这里你只需要留一个邮箱。不用告诉我们你是谁、电话多少、住在哪。你的密码我们也看不到。你写下的心情、信和听课时的思考题答案，只有我们三个人会读，不会给任何人看。哪天想删掉，说一声就好。'],
   ['你的人生你做主', '我们会陪你一起想、一起看清楚，但最后怎么选，是你自己定。上完课会变成什么样，我们没法打包票。'],
   ['我们是陪伴，不是治疗', '我们是陪你一起成长的人，不是心理医生。课程和回信代替不了看病和心理治疗。'],
   ['理财内容只是经验分享', '课里讲的理财、保险、投资和职业，是我们的经验和常识，不是专门给你定制的建议。真要做决定，请找专业的人具体问问。'],
@@ -640,8 +661,33 @@ function pdfSheet() {
     '</div></div>';
 }
 
+// 思考题：视频下方的输入框。写的时候自动存到会员后台（腾讯云），换手机登录也能接着写
+var QA_NOTE = '边听边写，会自动保存。换手机登录也能接着写。<br>你的答案只有你和三位星际领航员能看到，不会公开，也不会用在别的地方。';
+function qaBody(c) {
+  var a = Ans.get(c.id), h = '<div class="qa"><div class="qahead">本站思考题</div><div class="qnote">' + QA_NOTE + '</div>';
+  c.questions.forEach(function (q, i) {
+    h += '<div class="q"><b>' + (i + 1) + '.</b>' + esc(q) + '</div>' +
+      '<textarea class="ta" id="qa-' + esc(c.id) + '-' + i + '" data-c="' + esc(c.id) + '" data-q="' + i + '" maxlength="' + ANS_MAX + '" placeholder="想到什么就写什么，写几个字也可以……">' + esc(a[i] || '') + '</textarea>';
+  });
+  return h + '<div class="qstat' + (Ans.bad(c.id) ? ' bad' : '') + '" id="qs-' + esc(c.id) + '">' + Ans.status(c.id) + '</div></div>';
+}
+// 会员期结束后：只读显示写过的答案
+function qaReadonly(d) {
+  var list = Object.keys(d.answers || {}).map(function (k) { return d.answers[k]; })
+    .filter(function (x) { return x.a && x.a.some(function (t) { return t; }); })
+    .sort(function (a, b) { return a.updatedAt - b.updatedAt; });
+  if (!list.length) return '';
+  var h = '<div class="history"><div class="hint" style="margin-bottom:6px">你写下的思考题答案</div>';
+  list.forEach(function (x) {
+    h += '<div class="qa" style="border:0;padding-top:4px"><div class="qahead">' + esc(x.title) + '</div>';
+    x.questions.forEach(function (q, i) { if (x.a[i]) h += '<div class="q"><b>' + (i + 1) + '.</b>' + esc(q) + '</div><div class="ro">' + esc(x.a[i]) + '</div>'; });
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
 function classBody(d, ro) {
-  if (ro) return '<p class="desc">会员期结束后，星光课堂暂时关闭。续费后可以继续收听。</p>';
+  if (ro) return '<p class="desc">会员期结束后，星光课堂暂时关闭。续费后可以继续收听。</p>' + qaReadonly(d);
   var done = {};
   d.events.forEach(function (e) { if (e.type === 'class') done[e.data.courseId] = true; });
   var h = '<p class="desc">听星际领航员准备的音频与视频，完成一个小小的练习——这是往内输入。每一次学习，星球上都会长出新的绿。</p>';
@@ -661,6 +707,7 @@ function classBody(d, ro) {
             ? (c.cover ? '<img class="acover" src="' + esc(c.cover) + '" alt="">' : '') + '<audio data-keep="v-' + c.id + '" src="' + esc(c.video) + '" controls controlslist="nodownload" oncontextmenu="return false" preload="metadata"></audio>'
           : '<video data-keep="v-' + c.id + '" src="' + esc(c.video) + '"' + (c.cover ? ' poster="' + esc(c.cover) + '"' : '') + ' controls controlslist="nodownload" oncontextmenu="return false" preload="metadata" playsinline webkit-playsinline x5-playsinline></video>'
           : '<div class="soon">视频即将上线</div>');
+        if (c.questions && c.questions.length) h += qaBody(c);
         h += '<div class="crow">' + (done[c.id] ? '<span class="hint">星球上已经为这节课长出了一株小草</span>'
           : '<button class="btn sm" data-act="classdone" data-id="' + c.id + '"' + (c.video ? '' : ' disabled') + '>我听完了 ✦</button>');
         if (c.hasPdf) h += '<button class="link" data-act="pdf" data-id="' + c.id + '">下载作业模板 ↓</button>';
@@ -730,6 +777,87 @@ function mailBody(d, ro) {
 }
 
 /* =========================================================
+   思考题答案：输入后约 1.5 秒自动保存到云端
+   - S.data.answers 是云端存下的；Ans.local 是这台设备上正在写、还没存上的
+   - 没存上的也先放一份在本机（hlos_ans_<会员>），网络断了、页面关了也不丢，下次打开继续上传
+   ========================================================= */
+var Ans = (function () {
+  var local = {}, at = {}, timer = {}, state = {}, saving = {}, again = {};   // state：'' | saving | saved | bad
+  function key() { return 'hlos_ans_' + (S.data ? S.data.member.code : ''); }
+  function backup() { try { var p = {}; Object.keys(local).forEach(function (k) { if (state[k] !== 'saved') p[k] = { a: local[k], at: at[k] || Date.now() }; }); Object.keys(p).length ? localStorage.setItem(key(), JSON.stringify(p)) : localStorage.removeItem(key()); } catch (e) {} }
+  function hm(t) { var x = new Date(t); return ('0' + x.getHours()).slice(-2) + ':' + ('0' + x.getMinutes()).slice(-2); }
+  function paint(id) {
+    var el = $('qs-' + id); if (!el) return;
+    el.innerHTML = status(id); el.className = 'qstat' + (state[id] === 'bad' ? ' bad' : '');
+  }
+  function status(id) {
+    var c = S.data && S.data.answers && S.data.answers[id];
+    if (state[id] === 'saving' || timer[id]) return '正在保存…';
+    if (state[id] === 'bad') return '网络不太稳，暂时没存上。写的内容先留在这台手机里，联网后会自动补存。';
+    if (c && c.updatedAt) return '已保存 · ' + hm(c.updatedAt);
+    return '';
+  }
+  function get(id) {
+    if (local[id]) return local[id];
+    var c = S.data && S.data.answers && S.data.answers[id];
+    return c && c.a ? c.a : [];
+  }
+  function put(id, qi, text) {
+    if (!local[id]) local[id] = get(id).slice();
+    local[id][qi] = text; at[id] = Date.now(); state[id] = '';
+    backup();
+    clearTimeout(timer[id]); timer[id] = setTimeout(function () { flush(id); }, 1500);
+    paint(id);
+  }
+  function flush(id, keepalive) {
+    clearTimeout(timer[id]); timer[id] = 0;
+    if (!local[id] || state[id] === 'saved') return;
+    if (saving[id]) { again[id] = true; return; }   // 上一次还没回来：回来后再存一次最新的
+    var c = (S.data.courses || []).filter(function (x) { return x.id === id; })[0];
+    var sent = (local[id] || []).slice(0, c && c.questions ? c.questions.length : 20).map(function (t) { return t || ''; });
+    saving[id] = true; state[id] = 'saving'; paint(id);
+    HLOS_Store.call('saveAnswers', { token: HLOS_Store.token, courseId: id, answers: sent }, keepalive).then(function (r) {
+      saving[id] = false;
+      var a = S.data.answers = S.data.answers || {};
+      a[id] = { title: c ? c.title : '', questions: c && c.questions ? c.questions.slice() : [], a: sent, updatedAt: r.updatedAt || Date.now() };
+      if (again[id] || JSON.stringify(local[id]) !== JSON.stringify(sent)) { again[id] = false; state[id] = ''; return flush(id); }
+      state[id] = 'saved'; delete local[id]; backup(); paint(id);
+    }, function (e) {
+      saving[id] = false; again[id] = false; state[id] = 'bad'; backup(); paint(id);
+      if (e.status === 401) return;
+      clearTimeout(timer[id]); timer[id] = setTimeout(function () { timer[id] = 0; state[id] = ''; flush(id); }, 15000);
+    });
+  }
+  return {
+    get: get, put: put, flush: flush, status: status,
+    bad: function (id) { return state[id] === 'bad'; },
+    flushAll: function (keepalive) { Object.keys(local).forEach(function (id) { flush(id, keepalive); }); },
+    // 登录后：把上次没存上的从本机取回来，接着上传
+    restore: function () {
+      local = {}; at = {}; state = {};
+      var p = {}; try { p = JSON.parse(localStorage.getItem(key())) || {}; } catch (e) {}
+      var ok = {}; (S.data.courses || []).forEach(function (c) { if (c.questions && c.questions.length) ok[c.id] = 1; });
+      Object.keys(p).forEach(function (id) {
+        var cloud = S.data.answers[id], x = p[id];
+        // 只补存比云端更新的（别的手机后来又改过的，以云端为准）
+        if (ok[id] && S.data.status.active && x && x.a && (!cloud || !cloud.updatedAt || x.at > cloud.updatedAt)) { local[id] = x.a; at[id] = x.at; flush(id); }
+      });
+      backup();
+    },
+    reset: function () { Object.keys(timer).forEach(function (k) { clearTimeout(timer[k]); }); local = {}; at = {}; timer = {}; state = {}; saving = {}; again = {}; }
+  };
+})();
+function growTa(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+document.addEventListener('input', function (e) {
+  var t = e.target; if (!t.hasAttribute || !t.hasAttribute('data-q')) return;
+  Ans.put(t.getAttribute('data-c'), +t.getAttribute('data-q'), t.value); growTa(t);
+});
+document.addEventListener('focusout', function (e) { var t = e.target; if (t.hasAttribute && t.hasAttribute('data-q')) Ans.flush(t.getAttribute('data-c')); });
+// 切到别的 App、锁屏、关掉页面前，马上存一次
+document.addEventListener('visibilitychange', function () { if (document.hidden) Ans.flushAll(true); });
+window.addEventListener('pagehide', function () { Ans.flushAll(true); });
+
+/* =========================================================
    渲染与交互
    ========================================================= */
 // 视频地址带有定时更新的签名（?t=…），比较时去掉，同一节课的播放器就不会因为签名换了而被重建
@@ -751,6 +879,7 @@ function render() {
     if (o && o._sig === keySig(n)) n.parentNode.replaceChild(o, n);
     else n._sig = keySig(n);
   });
+  Array.prototype.forEach.call(app.querySelectorAll('textarea[data-q]'), growTa);
   // 新长出来的东西只在第一次出现时播放"冒出来"的动画
   if (S.screen === 'planet') HLOS_Store.setSeen(S.data.member.code, elements().length);
 }
@@ -758,11 +887,11 @@ function render() {
 function setData(d) {
   if (d.token) { HLOS_Store.token = d.token; delete d.token; }
   S.data = d; S.err = '';
-  d.events = d.events || []; d.letters = d.letters || [];
+  d.events = d.events || []; d.letters = d.letters || []; d.answers = d.answers || {};
 }
 
 function go(d) {
-  setData(d);
+  setData(d); Ans.restore();
   S.draftPw = ''; S.draftPw2 = ''; S.draftRcode = ''; S.showPw = false; S.ok = '';
   // 还没答两题的会员（包括老会员）先答题；会员期已结束的不打扰
   if ((!d.member.quizType || !d.member.guide) && d.status.active) return openProfile(false);
@@ -911,6 +1040,7 @@ function handle(a, b) {
 
     case 'logout':
       if (!confirm('退出登录？星球会一直在，下次用邮箱和密码登录就能回来。')) return;
+      Ans.flushAll(); Ans.reset();
       HLOS_Store.call('logout', { token: HLOS_Store.token }).catch(function () {});
       HLOS_Store.token = ''; S.data = null; S.draftPw = ''; S.screen = 'login'; S.tab = -1; S.err = ''; return render();
   }
