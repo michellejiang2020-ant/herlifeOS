@@ -252,10 +252,10 @@ function render() {
 function answersBox(m) {
   var list = (m.answers || []).filter(function (x) { return x.a && x.a.some(function (t) { return t; }); });
   if (!list.length) return '';
-  return '<div class="box"><div class="sub" style="margin:0 0 8px">星光课堂思考题答案（只有三位领航员能看到）</div>' + list.map(function (x) {
+  return '<div class="box"><div class="sub" style="margin:0 0 8px">星光课堂 · 听课时写下的（只有三位领航员能看到）</div>' + list.map(function (x) {
     return '<div style="margin-bottom:12px"><div class="mname">' + esc(x.title || x.courseId) + ' <span class="sub" style="font-size:11px">· 最后修改 ' + when(x.updatedAt) + '</span></div>' +
-      (x.questions || []).map(function (q, i) {
-        return x.a[i] ? '<div class="sub" style="margin:8px 0 2px">' + (i + 1) + '. ' + esc(q) + '</div><div class="letter" style="margin:0"><div class="txt">' + esc(x.a[i]) + '</div></div>' : '';
+      (x.questions && x.questions.length ? x.questions : ['']).map(function (q, i) {
+        return x.a[i] ? (q ? '<div class="sub" style="margin:8px 0 2px">' + (i + 1) + '. ' + esc(q) + '</div>' : '<div style="height:6px"></div>') + '<div class="letter" style="margin:0"><div class="txt">' + esc(x.a[i]) + '</div></div>' : '';
       }).join('') + '</div>';
   }).join('') + '</div>';
 }
