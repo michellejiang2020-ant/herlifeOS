@@ -14,7 +14,18 @@
   <!-- 1. 采用无拦截风险、全球极速 CDN 的静态 Tailwind CSS 样式表，彻底解决 iOS Safari 脚本封杀导致的白屏 -->
   <link rel="stylesheet" href="style.css">
   <!-- 自测题标题用的自托管思源宋体（只含 600 字重，按需下载字形分片），保证 iPhone / 安卓 / Windows 显示一致 -->
-  <link rel="stylesheet" href="quiz-font.css">
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    /* 全页字体只用三种：标题和金句用思源宋体，正文、标签、按钮用思源黑体，数字和英文点缀用 Georgia。同级元素用同一种。 */
+    :root{
+      --f-serif:'Noto Serif SC','Songti SC','STSong',serif;
+      --f-sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+      --f-latin:Georgia,'Times New Roman',var(--f-serif);
+    }
+    html,body,.font-sans,button,input,select,textarea{font-family:var(--f-sans);}
+    .font-serif{font-family:var(--f-serif);}
+    .font-mono{font-family:var(--f-latin);}
+  </style>
   
   <!-- 2. 挂载 Alpine.js 用于交互 (带 defer 按序延迟启动) -->
   
@@ -34,7 +45,7 @@
     .hero-overlay{background:linear-gradient(to bottom, rgba(253,251,247,0.80), rgba(253,251,247,0.55) 50%, rgba(253,251,247,0.92)) !important;}
     @media(min-width:1024px){.hero-overlay{background:linear-gradient(to right, rgba(253,251,247,0.88), rgba(253,251,247,0.35) 55%, transparent) !important;}}
     .av-noimg{display:flex;align-items:center;justify-content:center;}
-    .av-noimg::after{content:attr(data-n);font-family:Georgia,'Songti SC',serif;font-size:14px;letter-spacing:.04em;color:#7A5C44;}
+    .av-noimg::after{content:attr(data-n);font-family:var(--f-latin);font-size:14px;letter-spacing:.04em;color:#7A5C44;}
     /* 创始人小屋：网页文字版（素材取自 Maggie 设计的原图） */
     .f-modal-box{max-width:860px !important;}
     #modal-maggie .f-modal-box,#modal-maggie .f-modal-close{background:#FBF7F3;}
@@ -46,9 +57,9 @@
     .cabin img{mix-blend-mode:multiply;}
     .cb-plant{position:absolute;top:0;right:0;height:250px;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent),linear-gradient(to left,#000 45%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 80%,transparent),linear-gradient(to left,#000 45%,transparent);mask-composite:intersect;}
     .cb-head{position:relative;text-align:center;}
-    .cb-title{font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif !important;font-size:28px;letter-spacing:.14em;color:#2D221E;font-weight:700;margin:0;}
+    .cb-title{font-family:var(--f-serif) !important;font-size:28px;letter-spacing:.14em;color:#2D221E;font-weight:700;margin:0;}
     .cb-sub{font-size:13px;letter-spacing:.22em;color:#5B6B4A;margin-top:6px !important;}
-    .cb-quote{font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;font-size:20px;line-height:1.8;color:#4A5D3A;font-weight:600;margin:18px 0 6px !important;}
+    .cb-quote{font-family:var(--f-serif);font-size:20px;line-height:1.8;color:#4A5D3A;font-weight:600;margin:18px 0 6px !important;}
     .cb-quote::before{content:'“';color:#B0764A;margin-right:.2em;font-size:1.5em;line-height:0;vertical-align:-.2em;}
     .cb-quote::after{content:'”';color:#B0764A;margin-left:.1em;font-size:1.5em;line-height:0;vertical-align:-.2em;}
     .cb-portrait{display:block;width:220px;max-width:62%;height:auto;margin:10px auto 0;}
@@ -56,29 +67,29 @@
     .cb-creds li{font-size:14.5px;line-height:1.7;padding:3px 0;}
     .cb-creds li::before{content:'✦';color:#B0764A;font-size:.7em;margin-right:.6em;vertical-align:.15em;}
     .cb-explore{margin-top:12px;padding-top:12px;border-top:1px solid #EADFD5;font-size:14.5px;}
-    .cb-explore b{display:block;font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;letter-spacing:.1em;}
+    .cb-explore b{display:block;font-family:var(--f-serif);letter-spacing:.1em;}
     .cb-explore i{font-style:normal;color:#B9A898;margin:0 .35em;}
-    .cb-h2{font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif !important;text-align:center;font-size:23px;letter-spacing:.3em;color:#2D221E;margin:30px 0 14px;font-weight:700;}
+    .cb-h2{font-family:var(--f-serif) !important;text-align:center;font-size:23px;letter-spacing:.3em;color:#2D221E;margin:30px 0 14px;font-weight:700;}
     .cb-h2::after{content:'';display:block;width:56px;height:1px;background:#C5A880;margin:10px auto 0;}
     .cb-row{border-top:1px solid #EADFD5;padding:20px 0;}
     .cb-k{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-    .cb-n{font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1;color:#4A5D3A;}
+    .cb-n{font-family:var(--f-latin);font-size:32px;line-height:1;color:#4A5D3A;}
     .cb-k svg{width:30px;height:30px;flex:none;fill:none;stroke:#B0764A;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;}
-    .cb-k b{font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;font-size:17px;line-height:1.55;color:#2D221E;}
+    .cb-k b{font-family:var(--f-serif);font-size:17px;line-height:1.55;color:#2D221E;}
     .cb-k b br{display:none;}
     .cb-t p+p,.cb-t ul+p,.cb-t p+ul{margin-top:.7em;}
     .cb-t em{font-style:normal;font-weight:700;color:#4A5D3A;}
     .cb-t li{padding-left:1.2em;position:relative;letter-spacing:.06em;}
     .cb-t li::before{content:'';position:absolute;left:.2em;top:.85em;width:6px;height:6px;border-radius:50%;background:#4A5D3A;}
-    .cb-big{font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;font-size:20px;font-weight:700;color:#4A5D3A;letter-spacing:.06em;}
+    .cb-big{font-family:var(--f-serif);font-size:20px;font-weight:700;color:#4A5D3A;letter-spacing:.06em;}
     .cb-card{background:#F2E8DF;border-radius:18px;overflow:hidden;margin-top:6px;}
     .cb-card img{display:block;width:100%;height:150px;object-fit:cover;mix-blend-mode:normal;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);}
     .cb-card>div{padding:6px 22px 18px;}
-    .cb-c1 b{display:block;font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;font-size:19px;letter-spacing:.1em;color:#2D221E;margin-bottom:6px;}
-    .cb-c2{border-top:1px dashed #DCCDBF;padding-top:16px !important;font-family:'Kaiti SC','STKaiti','KaiTi','Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;font-size:18px;line-height:1.9;letter-spacing:.12em;color:#4A5D3A;}
-    .cb-c2 span{display:block;text-align:right;font-family:'Snell Roundhand','Segoe Script','Brush Script MT',cursive;font-size:20px;letter-spacing:0;color:#B0764A;}
+    .cb-c1 b{display:block;font-family:var(--f-serif);font-size:19px;letter-spacing:.1em;color:#2D221E;margin-bottom:6px;}
+    .cb-c2{border-top:1px dashed #DCCDBF;padding-top:16px !important;font-family:var(--f-serif);font-size:18px;line-height:1.9;letter-spacing:.12em;color:#4A5D3A;}
+    .cb-c2 span{display:block;text-align:right;font-family:var(--f-latin);font-style:italic;font-size:20px;letter-spacing:0;color:#B0764A;}
     .cb-more{background:#F3EBE4;border-radius:16px;margin-top:12px;padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;font-size:14.5px;}
-    .cb-more b{font-family:'Songti SC','Noto Serif SC','Source Han Serif SC','STSong',Georgia,serif;letter-spacing:.12em;}
+    .cb-more b{font-family:var(--f-serif);letter-spacing:.12em;}
     .cb-more a{color:inherit;text-decoration:underline;text-decoration-color:#C5A880;text-underline-offset:4px;}
     .cb-orig{display:block;text-align:center;margin-top:16px;font-size:12px;letter-spacing:.15em;color:#9A8070;text-decoration:underline;text-underline-offset:4px;}
     @media(max-width:719px){.f-modal-overlay{padding:.6rem !important;}.f-modal-box{max-height:94vh !important;}}
@@ -100,7 +111,7 @@
       .cb-t{font-size:14.5px;}
     }
     /* 自测题标题：固定用自托管的 Noto Serif SC。原来的字体栈在 iPhone 上会落到日文明朝体（Hiragino Mincho），简体字缺字时又跳回苹方，导致同一句里字体混杂 */
-    h2.quiz-title{font-family:'Noto Serif SC','Songti SC','STSong',serif !important;font-weight:600 !important;}
+    h2.quiz-title{font-family:var(--f-serif) !important;font-weight:600 !important;}
     /* 三次人生升级卡片质感 */
     .upgrade-card{cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .45s ease, background-color .45s ease;}
     .upgrade-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 8%,#C5A880 50%,transparent 92%);opacity:0;transition:opacity .45s ease;}
@@ -476,7 +487,7 @@
         <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div class="lg:col-span-8 flex flex-col justify-center space-y-10">
             <div class="space-y-5">
-              <h2 class="eyebrow-line text-xs font-serif tracking-[0.3em] text-custom-accent uppercase font-bold">启思摘星 · 人生主理人计划</h2>
+              <h2 class="eyebrow-line text-xs tracking-[0.3em] text-custom-accent uppercase font-bold">启思摘星 · 人生主理人计划</h2>
               <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif text-custom-primary tracking-tight leading-[1.1] font-light">
                 Her Life OS
               </h1>
@@ -1000,7 +1011,7 @@
 
         <div class="md:col-span-4 space-y-4">
           <h4 class="text-xs uppercase tracking-widest text-custom-accent font-semibold">写在最后</h4>
-          <div class="text-xs text-custom-accent-light-muted space-y-2 font-serif">
+          <div class="text-xs text-custom-accent-light-muted space-y-2">
             <p>每位女性，<br/>都可以成为自己人生系统的主理人。</p>
           </div>
           <div class="pt-4">
