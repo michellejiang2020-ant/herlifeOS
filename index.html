@@ -392,7 +392,16 @@
           <a href="#offer" @click="viewMode = 'visitor'" class="text-sm tracking-widest text-custom-primary hover:text-custom-accent transition-colors">体验课 ¥29.9</a>
 
           <div class="h-6 w-px bg-[#EBE4DC]"></div>
-          
+
+          <!-- 会员专用入口：已入会的会员从这里登录自己的星球 -->
+          <a
+            href="planet.html"
+            class="px-4 py-2 rounded-full text-xs tracking-widest transition-opacity duration-300 flex items-center space-x-1.5 cursor-pointer bg-custom-primary text-white hover:opacity-95 font-semibold"
+          >
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <span>会员登录</span>
+          </a>
+
           <a
             href="member.html"
             class="px-4 py-2 rounded-full text-xs tracking-widest transition-all duration-300 flex items-center space-x-1.5 border cursor-pointer bg-custom-accent-light border-[#EBE4DC]"
@@ -410,8 +419,9 @@
         </nav>
 
         <div class="flex items-center space-x-3 md:hidden">
-          <a href="member.html" class="p-2 rounded-full bg-[#F4EFEA] text-xs">
-            <svg width="14" height="14" fill="none" stroke="#2D221E" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <a href="planet.html" class="px-3 py-1.5 rounded-full bg-custom-primary text-white text-xs tracking-widest flex items-center space-x-1">
+            <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <span>会员登录</span>
           </a>
           <button @click="mobileMenuOpen = !mobileMenuOpen" class="p-2 text-custom-primary focus:outline-none">
             <span class="text-lg">☰</span>
@@ -424,11 +434,17 @@
         <a href="#systems" @click="mobileMenuOpen = false; viewMode = 'visitor'" class="block w-full text-left text-sm tracking-widest py-2 text-custom-primary">三大系统</a>
         <a href="#offer" @click="mobileMenuOpen = false; viewMode = 'visitor'" class="block w-full text-left text-sm tracking-widest py-2 text-custom-primary-light">体验课 ¥29.9</a>
         <hr class="border-[#EBE4DC]" />
+        <a
+          href="planet.html"
+          class="w-full py-2.5 rounded-full text-xs bg-custom-primary text-white flex items-center justify-center space-x-2 font-semibold"
+        >
+          <span>会员登录 · 进入我的星球</span>
+        </a>
         <a 
           href="member.html"
-          class="w-full py-2.5 rounded-full text-xs bg-custom-primary text-white flex items-center justify-center space-x-2"
+          class="w-full py-2.5 rounded-full text-xs border border-[#EBE4DC] text-custom-primary flex items-center justify-center space-x-2"
         >
-          <span>切换至会员后台</span>
+          <span>体验模拟会员后台</span>
         </a>
         <button 
           @click="mobileMenuOpen = false; contactModalOpen = true"

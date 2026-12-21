@@ -279,7 +279,7 @@ var HLOS_Store = (function () {
     if (withToken) out.token = 'preview';
     return out;
   }
-  function fail(m) { return Promise.reject(new Error(m)); }
+  function fail(m) { var e = new Error(m); e.status = 400; return Promise.reject(e); }   // 和云函数一样带上状态码
   function preview(action, p) {
     var d = db();
     if (action === 'checkCode') {
@@ -779,6 +779,38 @@ function openProfile(edit) {
   S.screen = 'profile'; render(); window.scrollTo(0, 0);
 }
 
+/* 登录防试错（浏览器这一侧）：连续输错 5 次要等一会儿再试，次数越多等得越久。
+   真正挡住坏人的是云函数里的次数限制（见 guard.js），这里只是让正常用户在页面上就看到提示，
+   也减少无意义的请求。 */
+var Tries = (function () {
+  var KEY = 'hlos_tries', EVERY = 5, BASE = 60e3, MAX = 30 * 60e3;
+  function get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function put(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  return {
+    wait: function (kind) {   // 还要等多少毫秒；0 = 可以试
+      var o = get()[kind]; return o && o.until > Date.now() ? o.until - Date.now() : 0;
+    },
+    fail: function (kind) {
+      var all = get(), o = all[kind] || { n: 0, until: 0 };
+      o.n++;
+      if (o.n % EVERY === 0) o.until = Date.now() + Math.min(MAX, BASE * Math.pow(2, o.n / EVERY - 1));
+      all[kind] = o; put(all);
+    },
+    clear: function (kind) { var all = get(); delete all[kind]; put(all); },
+    msg: function (ms) { return '尝试次数有点多，为了保护账号，请 ' + Math.ceil(ms / 60e3) + ' 分钟后再试。忘记密码的话，可以点下面的「忘记密码」重设。'; }
+  };
+})();
+
+// 只把「账号或验证码不对」算作一次失败；网络不稳不算
+function guarded(kind, action, payload) {
+  var w = Tries.wait(kind);
+  if (w) { S.err = Tries.msg(w); render(); return Promise.reject(new Error(S.err)); }
+  return act(action, payload).then(function (d) { Tries.clear(kind); return d; }, function (e) {
+    if (e.status && e.status < 500 && e.status !== 429) Tries.fail(kind);
+    throw e;
+  });
+}
+
 function act(action, payload) {
   S.busy = true; S.err = ''; S.ok = ''; render();
   return HLOS_Store.call(action, Object.assign({ token: HLOS_Store.token }, payload)).then(function (d) {
@@ -835,7 +867,7 @@ function handle(a, b) {
 
     case 'login':
       if (!email || !S.draftPw) { S.err = '请填写邮箱和密码'; return render(); }
-      return act('login', { email: email, password: S.draftPw }).then(go, function () {});
+      return guarded('login', 'login', { email: email, password: S.draftPw }).then(go, function () {});
 
     case 'register':
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { S.err = '邮箱格式好像不太对'; return render(); }
@@ -852,7 +884,7 @@ function handle(a, b) {
     case 'resetpw':
       if (!/^\d{6}$/.test(S.draftRcode.trim())) { S.err = '请输入邮件里的 6 位验证码'; return render(); }
       if (newPwError()) { S.err = newPwError(); return render(); }
-      return act('resetPassword', { email: email, resetCode: S.draftRcode.trim(), password: S.draftPw }).then(go, function () {});
+      return guarded('reset', 'resetPassword', { email: email, resetCode: S.draftRcode.trim(), password: S.draftPw }).then(go, function () {});
 
     case 'resetkey':
       if (newPwError()) { S.err = newPwError(); return render(); }
