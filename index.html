@@ -158,6 +158,7 @@
     viewMode: 'visitor', // visitor: 品牌官网 | member: 会员后台 | quiz: 20题自测状态
     mobileMenuOpen: false,
     contactModalOpen: false,
+    memberModalOpen: false, // 会员入口：点开后选「正式会员」或「先体验」
     
     activeSystem: 'inner',
     founderOpen: null,
@@ -430,22 +431,14 @@
 
           <div class="h-6 w-px bg-[#EBE4DC]"></div>
 
-          <!-- 会员专用入口：已入会的会员从这里登录自己的星球 -->
-          <a
-            href="planet.html"
+          <!-- 会员入口：只放一个按钮，点开后再选「正式会员」或「先体验」 -->
+          <button
+            @click="memberModalOpen = true"
             class="px-4 py-2 rounded-full text-xs tracking-widest transition-opacity duration-300 flex items-center space-x-1.5 cursor-pointer bg-custom-primary text-white hover:opacity-95 font-semibold"
           >
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-            <span>会员登录</span>
-          </a>
-
-          <a
-            href="member.html"
-            class="px-4 py-2 rounded-full text-xs tracking-widest transition-all duration-300 flex items-center space-x-1.5 border cursor-pointer bg-custom-accent-light border-[#EBE4DC]"
-          >
-            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-            <span>会员模拟后台</span>
-          </a>
+            <span>会员入口</span>
+          </button>
 
           <button 
             @click="contactModalOpen = true"
@@ -456,10 +449,10 @@
         </nav>
 
         <div class="flex items-center space-x-3 md:hidden">
-          <a href="planet.html" class="px-3 py-1.5 rounded-full bg-custom-primary text-white text-xs tracking-widest flex items-center space-x-1">
+          <button @click="memberModalOpen = true" class="px-3 py-1.5 rounded-full bg-custom-primary text-white text-xs tracking-widest flex items-center space-x-1">
             <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-            <span>会员登录</span>
-          </a>
+            <span>会员入口</span>
+          </button>
           <button @click="mobileMenuOpen = !mobileMenuOpen" class="p-2 text-custom-primary focus:outline-none">
             <span class="text-lg">☰</span>
           </button>
@@ -471,18 +464,12 @@
         <a href="#systems" @click="mobileMenuOpen = false; viewMode = 'visitor'" class="block w-full text-left text-sm tracking-widest py-2 text-custom-primary">三大系统</a>
         <a href="#offer" @click="mobileMenuOpen = false; viewMode = 'visitor'" class="block w-full text-left text-sm tracking-widest py-2 text-custom-primary-light">体验课 ¥29.9</a>
         <hr class="border-[#EBE4DC]" />
-        <a
-          href="planet.html"
+        <button
+          @click="mobileMenuOpen = false; memberModalOpen = true"
           class="w-full py-2.5 rounded-full text-xs bg-custom-primary text-white flex items-center justify-center space-x-2 font-semibold"
         >
-          <span>会员登录 · 进入我的星球</span>
-        </a>
-        <a 
-          href="member.html"
-          class="w-full py-2.5 rounded-full text-xs border border-[#EBE4DC] text-custom-primary flex items-center justify-center space-x-2"
-        >
-          <span>体验模拟会员后台</span>
-        </a>
+          <span>会员入口</span>
+        </button>
         <button 
           @click="mobileMenuOpen = false; contactModalOpen = true"
           class="w-full py-2.5 rounded-full text-xs border border-custom-accent text-custom-accent text-center font-bold"
@@ -1054,6 +1041,35 @@
         会员星球仅保存会员的注册邮箱和她在星球里写下的内容，只用于会员陪伴服务，不会提供给第三方。
       </div>
     </footer>
+
+    <!-- ==========================================
+        🔑 会员入口：选择「我是会员」或「我想先体验」
+        ========================================== -->
+    <div x-show="memberModalOpen" @keydown.escape.window="memberModalOpen = false" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display: none;">
+      <div class="absolute inset-0 bg-[#2D221E]/60 backdrop-blur-sm" @click="memberModalOpen = false"></div>
+      <div class="bg-white rounded-2xl max-w-sm w-full p-8 border border-[#EBE4DC] shadow-2xl relative z-10 text-center space-y-6 animate-scaleUp">
+        <button @click="memberModalOpen = false" aria-label="关闭" class="absolute top-4 right-4 p-1 rounded-full hover:bg-[#FAF8F5] text-custom-primary-light hover:text-custom-primary">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <div class="space-y-2">
+          <div class="text-[10px] text-custom-accent uppercase tracking-[0.25em] font-bold">Member Entrance</div>
+          <h3 class="font-serif text-lg font-bold text-custom-primary">欢迎来到星球入口</h3>
+          <p class="text-xs text-custom-primary-light leading-relaxed">请选择你要去的地方</p>
+        </div>
+
+        <div class="space-y-3 text-left">
+          <a href="planet.html" class="block rounded-xl px-5 py-4 bg-custom-primary text-white hover:opacity-95 transition-opacity">
+            <div class="text-sm font-bold tracking-widest">我是会员 · 登录我的星球</div>
+            <div class="text-[11px] mt-1 leading-relaxed" style="opacity:.8">用注册时的邮箱和密码登录，继续你的课程和陪伴</div>
+          </a>
+          <a href="member.html" class="block rounded-xl px-5 py-4 border border-[#EBE4DC] bg-custom-accent-light text-custom-primary hover:opacity-95 transition-opacity">
+            <div class="text-sm font-bold tracking-widest">我想先体验 · 看看会员后台</div>
+            <div class="text-[11px] mt-1 text-custom-primary-light leading-relaxed">不用注册，先逛一圈会员每天会用到的功能</div>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- ==========================================
         💬 5. 扫码联系我们 Modal 弹窗
