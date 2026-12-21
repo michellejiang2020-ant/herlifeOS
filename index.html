@@ -115,15 +115,9 @@
     .ph{white-space:nowrap;}
     .wrap-bal{text-wrap:balance;}
     .wrap-pretty{text-wrap:pretty;}
-    /* 三次人生升级卡片质感 */
-    .upgrade-card{cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .45s ease, background-color .45s ease;}
-    .upgrade-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 8%,#C5A880 50%,transparent 92%);opacity:0;transition:opacity .45s ease;}
-    .upgrade-card::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%, rgba(197,168,128,0.10), transparent 55%);opacity:0;transition:opacity .45s ease;pointer-events:none;}
-    .upgrade-card:hover{transform:translateY(-8px);border-color:#C5A880 !important;box-shadow:0 32px 64px -28px rgba(45,34,30,0.28), 0 0 0 1px rgba(197,168,128,0.30) !important;}
-    .upgrade-card:hover::before,.upgrade-card:hover::after{opacity:1;}
-    .upgrade-card:active{transform:translateY(-3px) scale(0.985);}
-    .upgrade-card .up-num{transition:color .45s ease, transform .45s cubic-bezier(.22,1,.36,1);}
-    .upgrade-card:hover .up-num{color:#E3CFA6 !important;transform:scale(1.12) translateY(-2px);}
+    /* 三次人生升级卡片：悬停时整张卡片轻轻放大，不加手形光标和按压效果（卡片本身不能点） */
+    .upgrade-card{transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease;}
+    @media (hover:hover){ .upgrade-card:hover{transform:scale(1.04);box-shadow:0 28px 56px -30px rgba(45,34,30,0.25);z-index:1;} }
   </style>
   <script>
     // 手机上让中文按词组换行：文字里用 | 标出可以断开的地方；没标的自动按词分。每段放进不换行的 span。

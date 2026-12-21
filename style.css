@@ -212,8 +212,9 @@
     button, a { transition: all .4s cubic-bezier(.22, 1, .36, 1); }
     button:hover { transform: translateY(-1px); }
     button:active { transform: translateY(0); }
-    /* 卡片悬浮微抬升 */
-    .rounded-2xl.border:hover, .rounded-xl.border:hover { transform: translateY(-2px); }
+    /* 卡片悬浮微抬升：只给点了会有反应的卡片（带 onclick），纯展示的卡片不加，免得让人以为能点 */
+    [onclick].rounded-2xl.border:hover, [onclick].rounded-xl.border:hover { transform: translateY(-2px); }
+    [onclick].rounded-2xl.border, [onclick].rounded-xl.border { cursor: pointer; }
     /* 金线裱框(年度计划卡) */
     /* 正文阅读节奏 */
     p { letter-spacing: 0.01em; }
