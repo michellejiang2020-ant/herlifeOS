@@ -112,6 +112,9 @@
     }
     /* 自测题标题：固定用自托管的 Noto Serif SC。原来的字体栈在 iPhone 上会落到日文明朝体（Hiragino Mincho），简体字缺字时又跳回苹方，导致同一句里字体混杂 */
     h2.quiz-title{font-family:var(--f-serif) !important;font-weight:600 !important;}
+    .ph{white-space:nowrap;}
+    .wrap-bal{text-wrap:balance;}
+    .wrap-pretty{text-wrap:pretty;}
     /* 三次人生升级卡片质感 */
     .upgrade-card{cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .45s ease, background-color .45s ease;}
     .upgrade-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 8%,#C5A880 50%,transparent 92%);opacity:0;transition:opacity .45s ease;}
@@ -122,6 +125,29 @@
     .upgrade-card .up-num{transition:color .45s ease, transform .45s cubic-bezier(.22,1,.36,1);}
     .upgrade-card:hover .up-num{color:#E3CFA6 !important;transform:scale(1.12) translateY(-2px);}
   </style>
+  <script>
+    // 手机上让中文按词组换行：文字里用 | 标出可以断开的地方；没标的自动按词分。每段放进不换行的 span。
+    window.phr = function (t) {
+      t = String(t || '');
+      var esc = function (x) { return x.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+      var parts = [];
+      if (t.indexOf('|') >= 0) {
+        parts = t.split('|');
+      } else if (window.Intl && Intl.Segmenter) {
+        var pre = '';
+        Array.from(new Intl.Segmenter('zh', { granularity: 'word' }).segment(t)).forEach(function (g) {
+          var x = g.segment;
+          if (/^[“‘「『（《【(]+$/.test(x)) { pre += x; return; }
+          if (parts.length && !pre && (!g.isWordLike || /^[了的地得着过吗呢吧啊]$/.test(x))) { parts[parts.length - 1] += x; return; }
+          parts.push(pre + x); pre = '';
+        });
+        if (pre) parts.push(pre);
+      } else {
+        return esc(t);
+      }
+      return parts.map(function (x) { return '<span class="ph">' + esc(x) + '</span>'; }).join('');
+    };
+  </script>
 </head>
 <body class="bg-bgWarm text-primary font-sans selection:bg-accent-light selection:text-primary relative overflow-x-hidden">
 
@@ -220,28 +246,28 @@
     // 换算后所有题都是得分越高越稳，系统得分率与结果判定不变。出题顺序每次开始自测时随机打乱。
     questions: [
         // ==================== 内在系统 (inner: 7题) ====================
-        { id: 1, text: '难得空出一个下午，我躺着休息，心里却会冒出“是不是该去做点正事”的念头。', reverse: true, type: 'inner', category: '内在感知' },
-        { id: 2, text: '为一件小事难过的时候，我会在心里对自己说“这点事至于吗”。', reverse: true, type: 'inner', category: '情绪自洽' },
-        { id: 3, text: '被领导或家人说了一句不中听的话，到了晚上我还会在脑子里一遍遍回放。', reverse: true, type: 'inner', category: '心理边界' },
-        { id: 4, text: '明明已经很累了，别人来找我帮忙，我还是会下意识地答应。', reverse: true, type: 'inner', category: '自我主权' },
-        { id: 5, text: '原本安排好的事突然被打乱，接下来一整天我都心烦意乱，做什么都不在状态。', reverse: true, type: 'inner', category: '系统弹性' },
-        { id: 6, text: '想放松的时候，结果拿起了手机，刷了很久，刷完反而更累。', reverse: true, type: 'inner', category: '能量补给' },
-        { id: 7, text: '身体已经在提醒我（睡不好、肩颈发僵、嗓子疼），我还是会想“忙完这阵再说”。', reverse: true, type: 'inner', category: '身心链接' },
+        { id: 1, text: '难得|空出一个下午，|我躺着休息，|心里却会冒出|“是不是该去|做点正事”|的念头。', reverse: true, type: 'inner', category: '内在感知' },
+        { id: 2, text: '为一件小事|难过的时候，|我会在心里|对自己说|“这点事|至于吗”。', reverse: true, type: 'inner', category: '情绪自洽' },
+        { id: 3, text: '被领导或家人|说了一句|不中听的话，|到了晚上|我还会|在脑子里|一遍遍回放。', reverse: true, type: 'inner', category: '心理边界' },
+        { id: 4, text: '明明|已经很累了，|别人来找我帮忙，|我还是会|下意识地答应。', reverse: true, type: 'inner', category: '自我主权' },
+        { id: 5, text: '原本安排好的事|突然被打乱，|接下来一整天|我都心烦意乱，|做什么|都不在状态。', reverse: true, type: 'inner', category: '系统弹性' },
+        { id: 6, text: '想放松的时候，|结果拿起了手机，|刷了很久，|刷完反而更累。', reverse: true, type: 'inner', category: '能量补给' },
+        { id: 7, text: '身体已经在提醒我|（睡不好、|肩颈发僵、|嗓子疼），|我还是会想|“忙完这阵再说”。', reverse: true, type: 'inner', category: '身心链接' },
         // ==================== 路径系统 (path: 7题) ====================
-        { id: 8, text: '如果有人问我“三年后想过什么样的生活”，我很难给出一个具体的回答。', reverse: true, type: 'path', category: '成长愿景' },
-        { id: 9, text: '回想最近半年，要说出一件自己比以前做得更好的事，我得想很久。', reverse: true, type: 'path', category: '智性成长' },
-        { id: 10, text: '过去三个月里，我为一个自己感兴趣的新方向花过时间或钱，比如上了一门课、做了一个小尝试。', reverse: false, type: 'path', category: '第二曲线' },
-        { id: 11, text: '想到换工作，我的第一反应是：除了现在这份工作，我好像也不会别的。', reverse: true, type: 'path', category: '核心能力' },
-        { id: 12, text: '过去一周里，除了工作、家务和照顾别人，我几乎没有一段完全属于自己的时间。', reverse: true, type: 'path', category: '精力隔离' },
-        { id: 13, text: '我身边虽然有可以一起吃饭聊天的朋友，却很少有人可以和我交流那些自己真正关心的事情。', reverse: true, type: 'path', category: '成长圈层' },
-        { id: 14, text: '回想最近一次重要的选择（换工作、搬家、结婚等），我先去想家人会怎么想、别人会怎么看，却很少先问问自己到底想要什么。', reverse: true, type: 'path', category: '决策主权' },
+        { id: 8, text: '如果有人问我|“三年后|想过什么样的生活”，|我很难给出|一个具体的回答。', reverse: true, type: 'path', category: '成长愿景' },
+        { id: 9, text: '回想最近半年，|要说出一件|自己比以前|做得更好的事，|我得想很久。', reverse: true, type: 'path', category: '智性成长' },
+        { id: 10, text: '过去三个月里，|我为一个|自己感兴趣的|新方向|花过时间或钱，|比如|上了一门课、|做了一个小尝试。', reverse: false, type: 'path', category: '第二曲线' },
+        { id: 11, text: '想到换工作，|我的第一反应是：|除了现在这份工作，|我好像|也不会别的。', reverse: true, type: 'path', category: '核心能力' },
+        { id: 12, text: '过去一周里，|除了工作、|家务|和照顾别人，|我几乎没有|一段|完全属于自己的时间。', reverse: true, type: 'path', category: '精力隔离' },
+        { id: 13, text: '我身边|虽然有|可以一起|吃饭聊天的朋友，|却很少有人|可以和我交流|那些自己|真正关心的事情。', reverse: true, type: 'path', category: '成长圈层' },
+        { id: 14, text: '回想最近一次|重要的选择|（换工作、|搬家、结婚等），|我先去想|家人会怎么想、|别人会怎么看，|却很少|先问问自己|到底想要什么。', reverse: true, type: 'path', category: '决策主权' },
         // ==================== 安全系统 (safety: 6题) ====================
-        { id: 15, text: '上个月大概花了多少钱，我不用翻账单也能说出个八九不离十。', reverse: false, type: 'safety', category: '财务觉知' },
-        { id: 16, text: '如果下个月起没了收入，光靠存款，我撑不了半年。', reverse: true, type: 'safety', category: '风险冗余' },
-        { id: 17, text: '如果明天生病住院，我说不清自己有哪些保险能报、费用要从哪笔钱里出。', reverse: true, type: 'safety', category: '底层防线' },
-        { id: 18, text: '心情不好的时候，我会打开购物软件，买下原本没打算买的东西。', reverse: true, type: 'safety', category: '消费哲学' },
-        { id: 19, text: '涉及大笔花钱的决定（买房、买车、给家里出钱），我有不同想法时，常常没说出口，就按别人的意思办了。', reverse: true, type: 'safety', category: '物质底牌' },
-        { id: 20, text: '睡前或一个人的时候，我会突然为将来的钱担心起来。', reverse: true, type: 'safety', category: '财务心理' }
+        { id: 15, text: '上个月|大概花了多少钱，|我不用翻账单|也能说出个|八九不离十。', reverse: false, type: 'safety', category: '财务觉知' },
+        { id: 16, text: '如果下个月起|没了收入，|光靠存款，|我撑不了半年。', reverse: true, type: 'safety', category: '风险冗余' },
+        { id: 17, text: '如果明天|生病住院，|我说不清自己|有哪些保险能报、|费用要从|哪笔钱里出。', reverse: true, type: 'safety', category: '底层防线' },
+        { id: 18, text: '心情不好的时候，|我会打开购物软件，|买下|原本没打算买的东西。', reverse: true, type: 'safety', category: '消费哲学' },
+        { id: 19, text: '涉及大笔花钱的决定|（买房、买车、|给家里出钱），|我有不同想法时，|常常没说出口，|就按别人的意思办了。', reverse: true, type: 'safety', category: '物质底牌' },
+        { id: 20, text: '睡前|或一个人的时候，|我会|突然为将来的钱|担心起来。', reverse: true, type: 'safety', category: '财务心理' }
     ],
 
     startQuiz() {
@@ -328,7 +354,7 @@
             return {
                 typeName: '全面蓄力型',
                 typeIcon: '✦',
-                summary: '你的人生系统，最近可能更多是在依靠意志力维持。内在、路径与安全三个系统，都到了值得被重新照顾、慢慢蓄力的时候。',
+                summary: '你的人生系统，|最近可能更多是|在依靠意志力维持。|内在、路径与安全|三个系统，|都到了|值得被重新照顾、|慢慢蓄力的时候。',
                 body: '能一路走到这里，说明你其实已经付出了很多。只是现阶段，三个系统给予你的支撑都还不够充分：你可能容易疲惫，对下一步有些模糊，面对未来时也缺少一点确定感。这并不意味着你不够好，而是过去的你，更多依靠自己扛住生活，还没有建立起一套能够持续托住自己的系统。好消息是，这些能力都不是固定的，而是可以从最需要的一处开始，一点点重新搭建起来。',
                 invite: '如果你愿意，可以从「人生主理人计划 · 体验课」开始。我们会陪你看清三个系统目前的状态，找到最值得优先照顾的那一块，让人生慢慢从“依靠意志力维持”，转向“有系统稳稳托住自己”。'
             };
@@ -339,7 +365,7 @@
             return {
                 typeName: '平衡生长型',
                 typeIcon: '☀️',
-                summary: '你的三大人生系统目前相对均衡，也已经具备继续生长的基础。',
+                summary: '你的三大人生系统|目前相对均衡，|也已经具备|继续生长的基础。',
                 body: '内在、路径、安全整体均衡。你能够兼顾内在感受、成长方向与现实安全感，在面对生活变化时拥有相对从容的应对能力。未来的重点不再是修补短板，而是让已有的优势持续生长，逐渐从“回应生活”走向“创造生活”，慢慢成为自己人生的主理人。',
                 invite: '☀️ 你已经站在一个很好的起点上。如果你愿意让这份优势继续生长，「人生主理人计划 · 体验课」会陪你把“创造生活”的方向，落成具体、可执行的下一步。'
             };
@@ -350,7 +376,7 @@
             return {
                 typeName: '责任承载型',
                 typeIcon: '✦',
-                summary: '你的人生系统整体运转稳定，但长期承担较多责任，内在能量需要被优先关注与补给。',
+                summary: '你的人生系统|整体运转稳定，|但长期承担较多责任，|内在能量|需要被优先关注与补给。',
                 body: '你拥有很强的责任感与行动力，习惯照顾家庭、工作与身边的人，也总希望把事情做好。只是长时间把注意力放在外界以后，你可能已经很久没有认真照顾过自己的情绪与需求。未来最值得投入的，不是变得更努力，而是先为自己建立一个“能够接住自己的内在系统”，把自己也放回人生的重要位置。',
                 invite: '你的内在系统正在邀请你，把更多关注重新带回自己。如果你愿意，一节「人生主理人计划 · 体验课」，会陪你从“照顾好自己”这一步开始，慢慢长出属于自己的幸福力。'
             };
@@ -358,7 +384,7 @@
             return {
                 typeName: '生长探索型',
                 typeIcon: '✦',
-                summary: '你的人生系统已经具备良好的基础，但未来方向与成长路径仍有进一步探索和拓展的空间。',
+                summary: '你的人生系统|已经具备良好的基础，|但未来方向与成长路径|仍有进一步|探索和拓展的空间。',
                 body: '你已经完成了很多人生角色的建设。但内心深处，也开始出现新的提问：我真正想要的是什么？未来的人生还能有哪些可能？这不是迷茫，而是成长开始发生的信号。未来最值得投入的，是重新连接自己的优势、热爱与长期成长方向——因为方向，往往比努力更重要。',
                 invite: '你的路径系统正在邀请你，探索下一阶段的人生方向。如果你愿意，「人生主理人计划 · 体验课」，会陪你把这些还模糊的“可能”，梳理成一条真正适合自己的成长路径。'
             };
@@ -366,7 +392,7 @@
             return {
                 typeName: '安全筑基型',
                 typeIcon: '✦',
-                summary: '你的人生系统整体向好，但安全感更多依赖外部条件，安全系统值得被优先关注与建设。',
+                summary: '你的人生系统整体向好，|但安全感|更多依赖外部条件，|安全系统|值得被优先关注与建设。',
                 body: '你拥有不错的成长动力与生活热情。但在面对未来的不确定性时，仍然会希望拥有更多底气与选择权。安全感并不仅仅来自账户里的数字，它更来自于：对资源的管理能力、对风险的理解能力，以及对人生选择的自主权。未来最值得投入的，是为自己建立更稳定、更从容的安全底盘，让安全感来自你始终拥有“选择自己人生的底气”。',
                 invite: '你的安全系统正在邀请你，为未来建立更稳定的底气与选择权。如果你愿意，可以从「人生主理人计划 · 体验课」开始。我们会陪你看清当前最影响安全感的那一环，把对未来的隐约焦虑，梳理成可以一步步掌控的行动方向。'
             };
@@ -871,7 +897,7 @@
                       <div class="mb-10 space-y-4">
                           <span class="inline-block px-4 py-1.5 bg-[#FAF5EE] text-custom-accent text-xs sm:text-sm tracking-widest rounded-full font-bold uppercase" x-text="q.category"></span>
                           <!-- 提问大字：极致柔和清晰的深咖字，无任何斜体 -->
-                          <h2 class="quiz-title text-2xl sm:text-3xl lg:text-4xl font-serif text-custom-primary leading-relaxed font-semibold animate-fadeIn" x-text="q.text"></h2>
+                          <h2 class="quiz-title text-2xl sm:text-3xl lg:text-4xl font-serif text-custom-primary leading-relaxed font-semibold animate-fadeIn wrap-bal" x-html="phr(q.text)"></h2>
                           <!-- “同行者”悄悄话：移除了所有斜体，字迹不歪斜，边缘清晰锐利 -->
                           <p x-show="q.hint" class="text-[14px] sm:text-base lg:text-lg text-custom-primary-light leading-relaxed bg-[#FAF5EE]/40 px-5 py-4 rounded-[20px] border border-[#FAF5EE]/60 shadow-sm animate-fadeIn" x-text="'💡 ' + q.hint"></p>
                       </div>
@@ -925,11 +951,11 @@
               
               <div class="mb-10">
                   <div class="w-16 h-16 bg-[#FAF5EE] rounded-full flex items-center justify-center mx-auto mb-5 text-3xl shadow-sm" x-text="analysisResult.typeIcon"></div>
-                  <p class="eyebrow-line text-xs tracking-[0.25em] text-custom-accent uppercase font-semibold mb-3">Her Life OS · 人生系统觉察报告</p>
+                  <p class="eyebrow-line text-xs tracking-[0.25em] text-custom-accent uppercase font-semibold mb-3"><span class="ph">Her Life OS ·</span> <span class="ph">人生系统觉察报告</span></p>
                   <h2 class="quiz-title text-3xl sm:text-4xl font-serif text-custom-primary font-semibold" x-text="analysisResult.typeName"></h2>
-                  <p class="text-sm sm:text-base text-custom-primary-light mt-4 leading-relaxed max-w-md mx-auto" x-text="analysisResult.summary"></p>
+                  <p class="text-sm sm:text-base text-custom-primary-light mt-4 leading-relaxed max-w-md mx-auto wrap-bal" x-html="phr(analysisResult.summary)"></p>
                   <!-- 截图提醒（样式写在元素上：style.css 已精简过，新 class 可能不在里面） -->
-                  <p style="margin:20px auto 0;max-width:28rem;padding:10px 16px;border:1px solid rgba(197,168,128,.45);border-radius:14px;background:#FAF5EE;font-size:13px;line-height:1.8;color:#8A6D47">📸 请截图保存这份结果。加入会员后，第一次登录时会请你选出自己的测评类型。</p>
+                  <p class="wrap-bal" style="margin:20px auto 0;max-width:28rem;padding:10px 16px;border:1px solid rgba(197,168,128,.45);border-radius:14px;background:#FAF5EE;font-size:13px;line-height:1.8;color:#8A6D47"><span class="ph">📸 请截图保存这份结果。</span><span class="ph">加入会员后，</span><span class="ph">第一次登录时</span><span class="ph">会请你选出</span><span class="ph">自己的测评类型。</span></p>
               </div>
 
               <!-- 维度分值可视化展示 -->
@@ -952,7 +978,7 @@
                           <span class="w-1.5 h-1.5 bg-custom-accent rounded-full mr-2.5"></span>
                           此刻的你
                       </h4>
-                      <p class="text-sm sm:text-base text-custom-primary-light leading-relaxed" x-text="analysisResult.body"></p>
+                      <p class="text-sm sm:text-base text-custom-primary-light leading-relaxed wrap-pretty" x-html="phr(analysisResult.body)"></p>
                   </div>
 
                   <div class="pt-5 border-t border-[#EBE4DC] space-y-2">
@@ -960,7 +986,7 @@
                           <span class="w-1.5 h-1.5 bg-custom-accent rounded-full mr-2.5"></span>
                           成长提示
                         </h4>
-                        <p class="text-sm sm:text-base text-custom-primary leading-relaxed font-serif animate-fadeIn" x-text="analysisResult.invite"></p>
+                        <p class="text-sm sm:text-base text-custom-primary leading-relaxed font-serif animate-fadeIn wrap-pretty" x-html="phr(analysisResult.invite)"></p>
                     </div>
                 </div>
 
