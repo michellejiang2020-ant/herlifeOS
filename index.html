@@ -118,6 +118,32 @@
     /* 三次人生升级卡片：悬停时整张卡片轻轻放大，不加手形光标和按压效果（卡片本身不能点） */
     .upgrade-card{transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease;}
     @media (hover:hover){ .upgrade-card:hover{transform:scale(1.04);box-shadow:0 28px 56px -30px rgba(45,34,30,0.25);z-index:1;} }
+    /* 「为什么会有 Her Life OS」手机文字版（电脑上仍显示原图 img02.jpg） */
+    .os-m{background:linear-gradient(160deg,#F3ECE3 0%,#FAF6F0 45%,#FBF8F3 100%);border:1px solid #EBE4DC;border-radius:1rem;padding:36px 22px 28px;color:#4A3F38;font-family:var(--f-serif);font-size:15px;line-height:1.95;}
+    .os-img{display:none;}
+    @media (min-width:640px){.os-img{display:block;}.os-m{display:none;}}
+    .os-m p{margin:0 0 14px;}
+    .os-eyebrow{text-align:center;font-family:var(--f-latin);font-size:13px;letter-spacing:.3em;color:#B08A4E;}
+    .os-dot{text-align:center;color:#C5A880;font-size:12px;margin:6px 0 10px;}
+    .os-title{text-align:center;font-size:30px;line-height:1.35;color:#2D221E;font-weight:500;letter-spacing:.06em;margin:4px 0 16px;}
+    .os-title span{display:inline-block;font-family:var(--f-latin);font-size:40px;letter-spacing:0;margin-top:4px;}
+    .os-lead{text-align:center;color:#5B4E45;}
+    .os-block{margin:18px 0;}
+    .os-block h3{font-size:18px;font-weight:600;color:#2D221E;margin:0 0 8px;letter-spacing:.04em;}
+    .os-center{text-align:center;}
+    .os-m .os-gold{color:#A8803F;}
+    .os-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;}
+    .os-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1px solid #E6D9C8;border-radius:999px;background:rgba(255,255,255,.6);font-size:14px;color:#5B4E45;}
+    .os-chip svg{color:#B08A4E;}
+    .os-more{align-self:center;color:#8A7A6E;letter-spacing:.1em;}
+    .os-big{font-size:23px;line-height:1.6;color:#A8803F;font-weight:600;letter-spacing:.06em;margin-top:4px !important;}
+    .os-line{height:1px;background:linear-gradient(90deg,transparent,#DCCDBA,transparent);margin:22px 0;}
+    .os-card{background:rgba(255,255,255,.55);border:1px solid #EFE6DA;border-radius:14px;padding:20px 18px 16px;margin:8px 0 22px;}
+    .os-syss{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;text-align:center;}
+    .os-sys b{display:block;font-size:15px;color:#2D221E;font-weight:600;margin-top:6px;}
+    .os-sys small{display:block;font-family:var(--f-sans);font-size:12px;color:#8A7A6E;line-height:1.6;}
+    .os-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #E6D9C8;background:#fff;color:#B08A4E;}
+    .os-end{text-align:center;font-size:22px;line-height:1.6;color:#A8803F;font-weight:600;letter-spacing:.08em;margin:0 0 4px !important;}
   </style>
   <script>
     // 手机上让中文按词组换行：文字里用 | 标出可以断开的地方；没标的自动按词分。每段放进不换行的 span。
@@ -557,7 +583,43 @@
 
       <!-- 2.5 🌱 起点：为什么会有 Her Life OS -->
       <section id="origin" class="py-24 max-w-2xl mx-auto px-4 sm:px-6">
-        <img src="images/img02.jpg" alt="Our Story - 为什么会有 Her Life OS" class="w-full h-auto rounded-2xl shadow-sm border border-[#EBE4DC]"/>
+        <!-- 电脑上用原图；手机上原图里的字太小，改用同样内容的网页文字版 -->
+        <img src="images/img02.jpg" alt="Our Story - 为什么会有 Her Life OS" class="os-img w-full h-auto rounded-2xl shadow-sm border border-[#EBE4DC]"/>
+        <div class="os-m">
+          <div class="os-eyebrow">OUR STORY</div>
+          <div class="os-dot">✦</div>
+          <h2 class="os-title">为什么会有<br/><span>Her Life OS?</span></h2>
+          <p class="os-lead">Her Life OS 的诞生，<br/>并不是因为我们拥有答案。<br/>恰恰相反，<br/>它始于一个共同的问题。</p>
+          <div class="os-dot">✦</div>
+          <div class="os-block">
+            <h3 class="os-gold">那些年，</h3>
+            <p>我们都曾努力扮演着人生里的各种角色。</p>
+            <div class="os-chips"><span class="os-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>女儿</span><span class="os-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.6-9 9-9 9z"/></svg>妻子</span><span class="os-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M15.5 14.5c2.5 0 4.5 1.5 5.5 4.5"/></svg>母亲</span><span class="os-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 12h18"/></svg>职场人</span><span class="os-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></svg>创业者</span><span class="os-more">……</span></div>
+            <p>我们认真工作，努力照顾家庭，<br/>也不断学习成长。</p>
+            <p class="os-gold">但有时候，<br/>依然会感到疲惫、迷茫和失控。</p>
+          </div>
+          <div class="os-line"></div>
+          <div class="os-block">
+            <h3>后来我们慢慢意识到：</h3>
+            <p>很多时候，真正让人消耗的，<br/>并不是某一个具体的问题。<br/>而是当人生越来越复杂的时候，<br/>我们只能一个人扛。</p>
+            <p>问题并不在于不够努力。<br/>而在于，</p>
+            <p class="os-big">支撑人生运转的系统，<br/>正在悄悄失衡。</p>
+          </div>
+          <div class="os-line"></div>
+          <div class="os-block os-center">
+            <h3 class="os-gold">于是，</h3>
+            <p>我们开始重新学习<br/>如何照顾自己的内在，<br/>寻找真正适合自己的成长路径，<br/>建立更稳定的安全感。</p>
+            <p>而这个过程，<br/>也是一个人慢慢重新成为<br/>自己人生主理人的过程。</p>
+          </div>
+          <div class="os-dot">✦</div>
+          <div class="os-card">
+            <p>Her Life OS，<br/>正是在这样的经历中诞生的。</p>
+            <p>我们希望把一路走来的经验、<br/>学习与思考整理出来，<br/>陪伴更多女性，<br/>重新建立属于自己的：</p>
+            <div class="os-syss"><div class="os-sys"><span class="os-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span><b>内在系统</b><small>幸福与稳定</small></div><div class="os-sys"><span class="os-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4c-3 3 3 6 0 9s3 6 0 8"/><path d="M15 4c-3 3 3 6 0 9s3 6 0 8"/></svg></span><b>路径系统</b><small>职涯与成长</small></div><div class="os-sys"><span class="os-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M12 8.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14.5l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg></span><b>安全系统</b><small>财务与安全感</small></div></div>
+          </div>
+          <p class="os-end">从回应生活，<br/>走向创造人生。</p>
+          <div class="os-dot">✦</div>
+        </div>
       </section>
 
       <!-- 3. 🧩 CORE METHODOLOGY -->
