@@ -573,8 +573,8 @@ function viewProfile() {
       return '<button class="opt' + (S.draftQuiz === q.v ? ' on' : '') + '" data-act="pickquiz" data-v="' + q.v + '"><span class="dot"></span>' + esc(q.label || q.v) + '</button>';
     }).join('') + '</div></div>';
   if (showGuide) {
-    h += '<div class="qs"><div class="qt">' + (edit ? '' : '2. ') + '这一年，你希望哪位星际领航员陪你同行？</div>' +
-      '<div class="qsub">三位都会陪着你，这一位会更多地留意你的成长。<br>选定后 ' + GUIDE_MONTHS + ' 个月内不能更换，好让你们慢慢熟悉彼此。</div><div class="opts">' +
+    h += '<div class="qs"><div class="qt">' + (edit ? '' : '2. ') + (m.kind === 'taste' ? '' : '这一年，') + '你希望哪位星际领航员陪你同行？</div>' +
+      '<div class="qsub">三位都会陪着你，这一位会更多地留意你的成长。' + (m.kind === 'taste' ? '' : '<br>选定后 ' + GUIDE_MONTHS + ' 个月内不能更换，好让你们慢慢熟悉彼此。') + '</div><div class="opts">' +
       GUIDES.map(function (g) {
         return '<button class="opt' + (S.draftGuide === g.name ? ' on' : '') + '" data-act="pickguide" data-v="' + g.name + '"><img src="' + guideImg(g.name) + '" alt="">' +
           '<span><b>' + g.name + ' · ' + g.track + '</b><small>' + g.line + '</small></span></button>';
@@ -696,7 +696,7 @@ function classBody(d, ro) {
   var months = {};
   d.courses.forEach(function (c) { (months[c.month] = months[c.month] || []).push(c); });
   Object.keys(months).sort(function (a, b) { return b - a; }).forEach(function (m) {
-    h += '<div class="monthhead">第 ' + m + ' 个月' + (+m === d.status.month ? ' · 本月' : '') + '</div>';
+    if (d.member.kind !== 'taste') h += '<div class="monthhead">第 ' + m + ' 个月' + (+m === d.status.month ? ' · 本月' : '') + '</div>';   // 体验会员只有一节体验课，不分月
     months[m].sort(function (a, b) { return a.week - b.week; }).forEach(function (c) {
       var open = S.openCourse === c.id;
       h += '<div class="course"><button class="chead" data-act="course" data-id="' + c.id + '">' +
@@ -1030,7 +1030,7 @@ function handle(a, b) {
       if (!S.draftGuide) { S.err = '请选择一位星际领航员'; return render(); }
       var first = !S.data.member.guide, change = !first && S.draftGuide !== S.data.member.guide;
       if (change && !S.draftReason.trim()) { S.err = '请写一下想更换的原因'; return render(); }
-      if (first && !confirm('确定选择 ' + S.draftGuide + ' 作为你的星际领航员吗？\n选定后 ' + GUIDE_MONTHS + ' 个月内不能更换。')) return;
+      if (first && !confirm('确定选择 ' + S.draftGuide + ' 作为你的星际领航员吗？' + (S.data.member.kind === 'taste' ? '' : '\n选定后 ' + GUIDE_MONTHS + ' 个月内不能更换。'))) return;
       if (change && !confirm('确定把星际领航员换成 ' + S.draftGuide + ' 吗？\n换了之后 ' + GUIDE_MONTHS + ' 个月内不能再换。')) return;
       return act('setProfile', { quizType: S.draftQuiz, guide: S.draftGuide, reason: change ? S.draftReason.trim() : '' }).then(function (d) {
         setData(d); S.draftReason = ''; S.screen = d.member.planetName ? 'planet' : 'name'; render(); window.scrollTo(0, 0);
