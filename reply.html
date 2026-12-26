@@ -240,7 +240,7 @@ function render() {
 
   h += '<div class="box"><div class="mname" style="margin-bottom:10px">生成新的注册链接</div><div class="row">' +
     '<input id="note" placeholder="备注（例如：小美 / 第一批内测）" style="flex:1;min-width:180px">' +
-    '<select id="kind"><option value="taste">29.9体验会员</option><option value="trial">内测 · 1 个月</option><option value="member">正式会员 · 12 个月</option></select>' +
+    '<select id="kind"><option value="taste">29.9体验会员 · 2 周</option><option value="trial">内测 · 1 个月</option><option value="member">正式会员 · 12 个月</option></select>' +
     '<button class="btn" data-a="create"' + (S.busy ? ' disabled' : '') + '>生成</button></div>' +
     (S.newCode ? linkBox(regLink(S.newCode)) +
       '<div class="sub">把这条链接发给对方（只能注册一次）。她打开后设置邮箱和密码，会员期从注册那天开始计算。</div>' : '') + '</div>';
