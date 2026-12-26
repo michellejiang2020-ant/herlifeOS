@@ -13,13 +13,24 @@
   
   <!-- 1. 采用无拦截风险、全球极速 CDN 的静态 Tailwind CSS 样式表，彻底解决 iOS Safari 脚本封杀导致的白屏 -->
   <link rel="stylesheet" href="style.css">
-  <!-- 自测题标题用的自托管思源宋体（只含 600 字重，按需下载字形分片），保证 iPhone / 安卓 / Windows 显示一致 -->
-  <link rel="stylesheet" href="fonts.css">
+  <!-- 主页字体（HLOS Sans / HLOS Serif）：思源黑体、思源宋体，只含主页用到的字。core 是一打开就看得到的字，more 是弹窗和自测题里的字，用到才下载。
+       以后改文案出现新字时，会自动用后面补载的 fonts.css（完整字库），不需要重做字体。 -->
+  <link rel="preload" href="fonts/home-sans-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/home-serif-core.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    window.addEventListener('load', function () {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fonts.css'; document.head.appendChild(l);
+    });
+  </script>
   <style>
+    @font-face{font-family:'HLOS Sans';font-weight:300 500;font-display:swap;src:url(fonts/home-sans-core.woff2) format('woff2');unicode-range:U+20-7E,U+A9,U+B7,U+2014,U+201C-201D,U+2192,U+2630,U+2713,U+2715,U+2794,U+3001-3002,U+300C-300D,U+4E00,U+4E09-4E0B,U+4E0D-4E0E,U+4E13,U+4E1A,U+4E1C,U+4E24,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E45,U+4E48-4E49,U+4E4B,U+4E4E,U+4E50,U+4E5F-4E60,U+4E66,U+4E71,U+4E86,U+4E8B-4E8C,U+4E8E,U+4E92,U+4E94,U+4E9B,U+4EA4,U+4EA7,U+4EAC,U+4EBA,U+4EC0,U+4EC5,U+4ECA,U+4ECE,U+4EE3,U+4EE5,U+4EEC,U+4EF7,U+4EFB,U+4EFD,U+4F01,U+4F11,U+4F18,U+4F1A,U+4F20,U+4F34,U+4F46,U+4F4D,U+4F4F,U+4F53,U+4F55,U+4F5C,U+4F60,U+4F7F,U+4F9B,U+4F9D,U+4FDD,U+4FE1,U+4FF1,U+500D,U+5019,U+501F,U+503C,U+505A,U+5076,U+513F,U+5148,U+5165,U+5168,U+516C,U+5173,U+5176-5177,U+517B,U+5185,U+518C-518D,U+5199,U+51B2-51B3,U+51C6,U+51E0,U+51FA,U+5206,U+5212,U+521B,U+521D,U+5224,U+522B,U+5230,U+523B,U+524D,U+529B,U+529E,U+52A0-52A1,U+52A8-52AA,U+52BF,U+5316,U+5341,U+5343,U+5373-5374,U+5386,U+538B,U+539F,U+53BB,U+53C8,U+53CA,U+53D1,U+53D6,U+53D8,U+53E3,U+53E5-53E6,U+53EA,U+53EF-53F0,U+53F8,U+5403-5404,U+5408,U+540C,U+540E,U+5411,U+5426,U+542C,U+542F,U+544A,U+5458,U+5468,U+547D,U+548C,U+54A8,U+54C1,U+54EA,U+5546,U+56DE,U+56E0,U+56FD-56FE,U+5728,U+5730,U+573A,U+575A,U+578B,U+57CE,U+57DF,U+57F9,U+5883,U+58EB,U+58F0,U+5904,U+5907,U+590D,U+5916,U+591A,U+591F,U+5927,U+5929-592A,U+5931,U+5934,U+5947-5948,U+5957,U+5973,U+5979,U+597D,U+5982,U+5988,U+5999,U+59A8,U+59CB,U+5B50,U+5B57-5B58,U+5B64,U+5B66,U+5B69,U+5B83,U+5B89,U+5B8C,U+5B9A,U+5B9E,U+5BB3,U+5BB6,U+5BB9,U+5BCC,U+5BDF,U+5BF9,U+5BFB,U+5C06,U+5C0F,U+5C11,U+5C14,U+5C31,U+5C40,U+5C42,U+5C45,U+5C49,U+5C4B,U+5C55,U+5C5E,U+5C97,U+5DE5,U+5DEE,U+5DF1-5DF2,U+5E02,U+5E08,U+5E0C,U+5E26,U+5E2E,U+5E38,U+5E72-5E74,U+5E76,U+5E78,U+5E8F,U+5E94-5E95,U+5EA7,U+5EAD,U+5EFA,U+5F00,U+5F02,U+5F3A,U+5F53,U+5F7C,U+5F80,U+5F84-5F85,U+5F88,U+5F8B,U+5F97,U+5FC3,U+5FD7,U+5FD9,U+5FFD,U+6001,U+600E,U+6015,U+601D,U+6027,U+603B,U+606F,U+60C5,U+60EB,U+60EF,U+60F3,U+610F,U+611F,U+613F,U+6155,U+6162,U+61C2,U+6210-6211,U+6216,U+6237,U+6240,U+624B,U+624D,U+6253,U+627E-627F,U+628A,U+6295,U+62BD,U+62C5,U+62DF,U+62E5,U+62E9,U+62FF,U+6301,U+6362,U+638C,U+6392,U+63A2,U+63A5,U+63A7,U+63D0,U+6458,U+6491,U+64AD,U+652F,U+6536,U+6539,U+653B,U+653E,U+6548,U+6559,U+6570,U+6574,U+65AD,U+65B0,U+65B9,U+65C5,U+65E0,U+65E5,U+65E9,U+65F6,U+660E,U+661F,U+662F,U+6670,U+66F2,U+66F4,U+66FE,U+6700,U+6708-6709,U+670D,U+671B,U+671F,U+672A,U+672C,U+673A,U+6742-6743,U+6765,U+677E,U+6784,U+679C,U+67B6,U+67D0,U+67D4,U+67E5,U+6807,U+6837,U+683C,U+6846,U+6848,U+695A,U+6A21,U+6B21,U+6B27,U+6B63-6B65,U+6BB5,U+6BCD,U+6BCF,U+6BD4,U+6C14,U+6C42,U+6CA1,U+6CD5,U+6CE8,U+6D3B,U+6D4B,U+6D77,U+6DAF,U+6DF1,U+6DF7,U+6E05,U+6E10,U+6E90,U+70B9,U+70ED,U+7126,U+7136,U+7167,U+7231,U+7236,U+7248,U+724C,U+7275,U+7279,U+72B6,U+72EC,U+73AF-73B0,U+73ED,U+7403,U+7406,U+751F,U+7528,U+7531,U+754C,U+7559,U+7565,U+75B2,U+75BC,U+75BE,U+75C5,U+7684,U+76C8,U+76D8,U+76EE,U+76F4,U+76F8,U+770B,U+771F,U+773C,U+7740,U+77E5,U+7855,U+786C,U+786E,U+798F,U+79C0,U+79CD,U+79D1,U+7A0B,U+7A33,U+7A7A,U+7A81,U+7ACB,U+7AD9,U+7AE5,U+7B03,U+7B2C,U+7B54,U+7B56,U+7B80,U+7BA1,U+7BB1,U+7CFB,U+7D22,U+7D2F,U+7E41,U+7EA2,U+7EA6,U+7EB7,U+7EBD,U+7EBF,U+7EC3,U+7EC8,U+7ECF,U+7ED3,U+7ED9,U+7EDF,U+7EEA,U+7EED,U+7EF4,U+7F3A,U+7F51,U+7F8E,U+7FA1,U+8003,U+8005,U+800C,U+8015,U+804A,U+804C,U+8054,U+806A,U+80B2,U+80FD,U+811A,U+81EA,U+81F3,U+821E,U+822A,U+8272,U+8282,U+82B1,U+82E6,U+832B,U+83B7,U+840C,U+8425,U+843D,U+8651,U+884C,U+8861,U+88AB,U+8981,U+89C1-89C2,U+89C4,U+89C6,U+89C9,U+89D2,U+89E3,U+89E6,U+8BA1,U+8BA4,U+8BA9,U+8BB8,U+8BBA,U+8BBE,U+8BC1,U+8BC4,U+8BC6,U+8BC9,U+8BD5,U+8BDD,U+8BE2,U+8BE5,U+8BF4,U+8BFB,U+8BFE,U+8C01,U+8C08,U+8D1F,U+8D22-8D23,U+8D26,U+8D44,U+8D4B,U+8D5A,U+8D70,U+8D77,U+8D8A,U+8DB3,U+8DDD,U+8DDF,U+8DE8,U+8DEF,U+8E0F,U+8EAB,U+8F6C,U+8F6F,U+8F7B,U+8F9B-8F9C,U+8FB9,U+8FC7,U+8FD0,U+8FD8-8FD9,U+8FDB-8FDC,U+8FDE,U+8FF7,U+9000,U+9002,U+9009,U+9010,U+901A,U+9020,U+9047,U+904D,U+9053,U+90A3,U+90AE,U+90E8,U+90FD,U+9152,U+91CC-91CD,U+91CF,U+91D1,U+949F,U+94B1,U+957F,U+95ED-95EE,U+95F4,U+9635,U+9645,U+964C,U+9669-966A,U+969C,U+96BE,U+96C6,U+9700,U+9760,U+9762,U+97F3,U+9875,U+987A,U+987E,U+9886,U+9898,U+98CE,U+996D,U+9A8C,U+9AA8,U+9AD8,U+FF0C,U+FF1A,U+FF1F,U+FF5C}
+    @font-face{font-family:'HLOS Sans';font-weight:300 500;font-display:swap;src:url(fonts/home-sans-more.woff2) format('woff2');unicode-range:U+A5,U+2013,U+2018-2019,U+2026,U+2190-2191,U+2193,U+2212,U+2600,U+2605,U+26C5,U+2726,U+300A-300B,U+300E-3011,U+4E14,U+4E5D,U+4E70,U+4E88,U+4EAB,U+4EAE,U+4EB2,U+4ECD,U+4ED8,U+4EF6,U+4F4E,U+4F59,U+4FEE,U+504F,U+505C,U+50CF,U+50F5,U+5143,U+5145,U+5149,U+516B,U+5171,U+5174,U+517C,U+5192,U+5197,U+5217,U+5219,U+5229,U+5237,U+529F,U+533A,U+5347-5348,U+534A,U+5353,U+5355,U+5360-5361,U+53CB,U+53CD,U+53D7,U+53F7,U+540D,U+5417,U+5427,U+542B,U+5440,U+5462,U+5473,U+5496,U+54CD,U+54F2,U+554A,U+5561,U+55D3,U+5668,U+56FA,U+5708,U+5747,U+5757,U+57FA,U+59BB,U+59D3,U+5A5A,U+5B8B,U+5B98,U+5BA2,U+5BA4,U+5BC6,U+5BFC,U+5C01,U+5C1D,U+5C4F,U+5E93,U+5EA6,U+5EF6,U+5F0F,U+5F15,U+5F20,U+5F39,U+5F55,U+5F62,U+5F71,U+5F7B,U+5FAE,U+5FF5,U+6070,U+6084,U+60AC,U+622A,U+623F,U+6258,U+625B,U+6267,U+626B,U+626E,U+62A5,U+62D3,U+62E6,U+6302,U+6307,U+6309,U+636E,U+63CF,U+642C-642D,U+6545,U+6587,U+659C,U+6613,U+663E,U+665A,U+666F,U+667A,U+6697,U+670B,U+671D,U+6740,U+6750,U+6761,U+676F,U+677F,U+6781,U+6808,U+680F,U+6821,U+6838,U+68B3,U+6982,U+6B22,U+6B3E,U+6B6A,U+6BD5,U+6BDB,U+6C47,U+6C99,U+6D1E,U+6D3D,U+6D41,U+6D45,U+6D88-6D89,U+6DFB,U+6EDA,U+6EE1,U+6F14,U+7070,U+70E6,U+7247,U+7269,U+7387,U+73BB,U+7483,U+74F6,U+7533,U+7535,U+75D5,U+767B,U+767D-767E,U+76D6,U+7761,U+77ED,U+7801,U+7834,U+7840,U+793A,U+79BB,U+79EF,U+79FB,U+7A3F,U+7A97,U+7B14,U+7B26,U+7B49,U+7B51,U+7B7E,U+7B97,U+7C7B,U+7CBE,U+7CCA,U+7D20,U+7EA7,U+7EC4,U+7EC6,U+7EE7,U+7F00,U+7F18,U+7F6E,U+7FFB,U+8000,U+8017,U+80A9,U+80CC,U+8111,U+81F4,U+8231,U+826F,U+82E5,U+82F1,U+82F9,U+84C4,U+867D,U+878D,U+8865,U+8868,U+897F,U+8986,U+8BA2,U+8BAE,U+8BB0,U+8BBF,U+8BCD,U+8BDE,U+8BF7,U+8C03,U+8D28,U+8D2D,U+8D39,U+8D56,U+8DA3,U+8DF3,U+8DF5,U+8EBA,U+8F66,U+8F74,U+8F7D,U+8F83,U+8F85,U+8FCE,U+8FD1,U+8FD4,U+8FDF,U+8FF0,U+8FF9,U+901B,U+901F,U+9080,U+9192,U+91C7,U+94AE,U+94FE,U+9510,U+9519,U+952E,U+95E8,U+95EA,U+9608,U+9632,U+9636,U+9662,U+9664,U+968F-9690,U+9694,U+9759,U+975E,U+9876,U+9879,U+987F,U+9884,U+9888,U+9897,U+9996,U+9ED1,U+FE0F,U+FF01,U+FF08-FF09,U+FF0F,U+FF1B,U+FF5E,U+FFE5,U+1F31F,U+1F331,U+1F338,U+1F3E1,U+1F3F7,U+1F451,U+1F463,U+1F48E,U+1F4A1,U+1F4AC,U+1F4F8,U+1F511,U+1F9E9}
+    @font-face{font-family:'HLOS Serif';font-weight:400 600;font-display:swap;src:url(fonts/home-serif-core.woff2) format('woff2');unicode-range:U+20-7E,U+B7,U+2014,U+201C-201D,U+2026,U+2726,U+3001-3002,U+4E00,U+4E09,U+4E0B,U+4E0D-4E0E,U+4E1A,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E45,U+4E48,U+4E50,U+4E5F-4E60,U+4E86,U+4E8B,U+4E8E,U+4E9B,U+4EAB,U+4EB2,U+4EBA,U+4EC0,U+4ECE,U+4EE5,U+4EEC,U+4F18,U+4F1A,U+4F34,U+4F46,U+4F4D,U+4F53,U+4F55,U+4F5C,U+4F60,U+4F9D,U+4FE1,U+4FF1,U+5019,U+505A,U+505C,U+5076,U+513F,U+5148,U+5168,U+5171,U+5177,U+517B,U+5185,U+51C6,U+51FA,U+5206,U+5212,U+521B,U+5230,U+523B,U+529B,U+52A8,U+52AA,U+5347,U+5374,U+5386,U+53CA,U+53CD,U+53D1,U+53D8,U+53EA,U+53EF,U+5404,U+5408,U+540C,U+540E,U+5411,U+542F,U+548C,U+5496,U+5561,U+56DE,U+56E0,U+5728,U+573A,U+57F9,U+590D,U+591A,U+591F,U+5929-592A,U+5931,U+5973,U+5979,U+597D,U+5982,U+59BB,U+59CB,U+5B50,U+5B66,U+5B83,U+5B89,U+5B9A,U+5B9E,U+5BB6,U+5BF9,U+5BFB,U+5C0F,U+5C4B,U+5C55,U+5C5E,U+5DE5,U+5DF1,U+5E0C,U+5E38,U+5E74,U+5E76,U+5E78,U+5E94-5E95,U+5EAD,U+5EFA,U+5F00,U+5F53,U+5F55,U+5F84,U+5F88,U+5F97,U+601D,U+6027,U+603B,U+6070,U+6084,U+60EB,U+60F3,U+610F,U+611F,U+613F,U+6162,U+6210-6211,U+624D,U+625B,U+626E,U+627E,U+628A,U+62E5,U+62E9,U+6301,U+63A2,U+63A7,U+6458,U+6491,U+652F,U+6539,U+6545,U+6574,U+65AD,U+65B0,U+65B9,U+65E5,U+65E9,U+65F6,U+661F,U+662F,U+66F4,U+66FE,U+6700,U+6709,U+671B,U+671F,U+672A,U+6742-6743,U+6765,U+676F,U+6784,U+67D0,U+6807,U+6837,U+6848,U+6B21,U+6B63,U+6B65,U+6BCD,U+6BCF,U+6BD4,U+6C14,U+6CA1,U+6D3B,U+6D88,U+6F14,U+7136,U+7167,U+73B0,U+7406,U+751F,U+75B2,U+7684,U+76F8,U+770B,U+771F,U+7740,U+798F,U+79C0,U+79CD,U+7A0B,U+7A33,U+7A81,U+7ACB,U+7B54,U+7CFB,U+7D22,U+7EA7,U+7EC3,U+7EC8,U+7ECF,U+7EDF,U+8003,U+8005,U+800C,U+8017,U+804C,U+80FD,U+81EA,U+8272,U+832B,U+83B7,U+8425,U+884C,U+8861,U+88AB,U+8981,U+89C1,U+89C9,U+89D2,U+89E3,U+89E6,U+8BA1,U+8BA4,U+8BA9,U+8BB0,U+8BBA,U+8BC6,U+8BD5,U+8BDE,U+8BFE,U+8D4B,U+8D70,U+8D77,U+8D8A,U+8DEF,U+8DF5,U+8F6C,U+8FC7,U+8FD0,U+8FD9,U+8FDC,U+8FF7,U+9002,U+9009,U+9020,U+90A3,U+90E8,U+90FD,U+91CC-91CD,U+91CF,U+957F,U+95EE,U+966A,U+9762,U+987E-987F,U+9898,U+996D,U+9A8C,U+FF0C,U+FF1A,U+FF1F,U+FF5C}
+    @font-face{font-family:'HLOS Serif';font-weight:400 600;font-display:swap;src:url(fonts/home-serif-more.woff2) format('woff2');unicode-range:U+A5,U+A9,U+2013,U+2018-2019,U+2190-2193,U+2212,U+2600,U+2605,U+2630,U+26C5,U+2713,U+2715,U+2794,U+300A-3011,U+4E0A,U+4E13-4E14,U+4E1C,U+4E24,U+4E49,U+4E4B,U+4E4E,U+4E5D,U+4E66,U+4E70-4E71,U+4E88,U+4E8C,U+4E92,U+4E94,U+4EA4,U+4EA7,U+4EAC,U+4EAE,U+4EC5,U+4ECA,U+4ECD,U+4ED8,U+4EE3,U+4EF6-4EF7,U+4EFB,U+4EFD,U+4F01,U+4F11,U+4F20,U+4F4E-4F4F,U+4F59,U+4F7F,U+4F9B,U+4FDD,U+4FEE,U+500D,U+501F,U+503C,U+504F,U+50CF,U+50F5,U+5143,U+5145,U+5149,U+5165,U+516B-516C,U+5173-5174,U+5176,U+517C,U+518C-518D,U+5192,U+5197,U+5199,U+51B2-51B3,U+51E0,U+5217,U+5219,U+521D,U+5224,U+5229,U+522B,U+5237,U+524D,U+529E-52A1,U+52A9,U+52BF,U+5316,U+533A,U+5341,U+5343,U+5348,U+534A,U+5353,U+5355,U+5360-5361,U+5373,U+538B,U+539F,U+53BB,U+53C8,U+53CB,U+53D6-53D7,U+53E3,U+53E5-53E6,U+53F0,U+53F7-53F8,U+5403,U+540D,U+5417,U+5426-5427,U+542B-542C,U+5440,U+544A,U+5458,U+5462,U+5468,U+5473,U+547D,U+54A8,U+54C1,U+54CD,U+54EA,U+54F2,U+5546,U+554A,U+55D3,U+5668,U+56FA,U+56FD-56FE,U+5708,U+5730,U+5747,U+5757,U+575A,U+578B,U+57CE,U+57DF,U+57FA,U+5883,U+58EB,U+58F0,U+5904,U+5907,U+5916,U+5927,U+5934,U+5947-5948,U+5957,U+5988,U+5999,U+59A8,U+59D3,U+5A5A,U+5B57-5B58,U+5B64,U+5B69,U+5B8B-5B8C,U+5B98,U+5BA2,U+5BA4,U+5BB3,U+5BB9,U+5BC6,U+5BCC,U+5BDF,U+5BFC,U+5C01,U+5C06,U+5C11,U+5C14,U+5C1D,U+5C31,U+5C40,U+5C42,U+5C45,U+5C49,U+5C4F,U+5C97,U+5DEE,U+5DF2,U+5E02,U+5E08,U+5E26,U+5E2E,U+5E72-5E73,U+5E8F,U+5E93,U+5EA6-5EA7,U+5EF6,U+5F02,U+5F0F,U+5F15,U+5F20,U+5F39-5F3A,U+5F62,U+5F71,U+5F7B-5F7C,U+5F80,U+5F85,U+5F8B,U+5FAE,U+5FC3,U+5FD7,U+5FD9,U+5FF5,U+5FFD,U+6001,U+600E,U+6015,U+606F,U+60AC,U+60C5,U+60EF,U+6155,U+61C2,U+6216,U+622A,U+6237,U+623F-6240,U+624B,U+6253,U+6258,U+6267,U+626B,U+627F,U+6295,U+62A5,U+62BD,U+62C5,U+62D3,U+62DF,U+62E6,U+62FF,U+6302,U+6307,U+6309,U+6362,U+636E,U+638C,U+6392,U+63A5,U+63CF-63D0,U+642C-642D,U+64AD,U+6536,U+653B,U+653E,U+6548,U+6559,U+6570,U+6587,U+659C,U+65C5,U+65E0,U+660E,U+6613,U+663E,U+665A,U+666F-6670,U+667A,U+6697,U+66F2,U+6708,U+670B,U+670D,U+671D,U+672C,U+673A,U+6740,U+6750,U+6761,U+677E-677F,U+6781,U+679C,U+67B6,U+67D4,U+67E5,U+6808,U+680F,U+6821,U+6838,U+683C,U+6846,U+68B3,U+695A,U+6982,U+6A21,U+6B22,U+6B27,U+6B3E,U+6B64,U+6B6A,U+6BB5,U+6BD5,U+6BDB,U+6C42,U+6C47,U+6C99,U+6CD5,U+6CE8,U+6D1E,U+6D3D,U+6D41,U+6D45,U+6D4B,U+6D77,U+6D89,U+6DAF,U+6DF1,U+6DF7,U+6DFB,U+6E05,U+6E10,U+6E90,U+6EDA,U+6EE1,U+7070,U+70B9,U+70E6,U+70ED,U+7126,U+7231,U+7236,U+7247-7248,U+724C,U+7269,U+7275,U+7279,U+72B6,U+72EC,U+7387,U+73AF,U+73BB,U+73ED,U+7403,U+7483,U+74F6,U+7528,U+7531,U+7533,U+7535,U+754C,U+7559,U+7565,U+75BC,U+75BE,U+75C5,U+75D5,U+767B,U+767D-767E,U+76C8,U+76D6,U+76D8,U+76EE,U+76F4,U+773C,U+7761,U+77E5,U+77ED,U+7801,U+7834,U+7840,U+7855,U+786C,U+786E,U+793A,U+79BB,U+79D1,U+79EF,U+79FB,U+7A3F,U+7A7A,U+7A97,U+7AD9,U+7AE5,U+7B03,U+7B14,U+7B26,U+7B2C,U+7B49,U+7B51,U+7B56,U+7B7E,U+7B80,U+7B97,U+7BA1,U+7BB1,U+7C7B,U+7CBE,U+7CCA,U+7D20,U+7D2F,U+7E41,U+7EA2,U+7EA6,U+7EB7,U+7EBD,U+7EBF,U+7EC4,U+7EC6,U+7ED3,U+7ED9,U+7EE7,U+7EEA,U+7EED,U+7EF4,U+7F00,U+7F18,U+7F3A,U+7F51,U+7F6E,U+7F8E,U+7FA1,U+7FFB,U+8000,U+8015,U+804A,U+8054,U+806A,U+80A9,U+80B2,U+80CC,U+8111,U+811A,U+81F3-81F4,U+821E,U+822A,U+8231,U+826F,U+8282,U+82B1,U+82E5-82E6,U+82F1,U+82F9,U+840C,U+843D,U+84C4,U+8651,U+867D,U+878D,U+8865,U+8868,U+897F,U+8986,U+89C2,U+89C4,U+89C6,U+8BA2,U+8BAE,U+8BB8,U+8BBE-8BBF,U+8BC1,U+8BC4,U+8BC9,U+8BCD,U+8BDD,U+8BE2,U+8BE5,U+8BF4,U+8BF7,U+8BFB,U+8C01,U+8C03,U+8C08,U+8D1F,U+8D22-8D23,U+8D26,U+8D28,U+8D2D,U+8D39,U+8D44,U+8D56,U+8D5A,U+8DA3,U+8DB3,U+8DDD,U+8DDF,U+8DE8,U+8DF3,U+8E0F,U+8EAB,U+8EBA,U+8F66,U+8F6F,U+8F74,U+8F7B,U+8F7D,U+8F83,U+8F85,U+8F9B-8F9C,U+8FB9,U+8FCE,U+8FD1,U+8FD4,U+8FD8,U+8FDB,U+8FDE-8FDF,U+8FF0,U+8FF9,U+9000,U+9010,U+901A-901B,U+901F,U+9047,U+904D,U+9053,U+9080,U+90AE,U+9152,U+9192,U+91C7,U+91D1,U+949F,U+94AE,U+94B1,U+94FE,U+9510,U+9519,U+952E,U+95E8,U+95EA,U+95ED,U+95F4,U+9608,U+9632,U+9635-9636,U+9645,U+964C,U+9662,U+9664,U+9669,U+968F-9690,U+9694,U+969C,U+96BE,U+96C6,U+9700,U+9759,U+975E,U+9760,U+97F3,U+9875-9876,U+9879-987A,U+9884,U+9886,U+9888,U+9897,U+98CE,U+9996,U+9AA8,U+9AD8,U+9ED1,U+FE0F,U+FF01,U+FF08-FF09,U+FF0F,U+FF1B,U+FF5E,U+FFE5,U+1F31F,U+1F331,U+1F338,U+1F3E1,U+1F3F7,U+1F451,U+1F463,U+1F48E,U+1F4A1,U+1F4AC,U+1F4F8,U+1F511,U+1F9E9}
     /* 全页字体只用三种：标题和金句用思源宋体，正文、标签、按钮用思源黑体，数字和英文点缀用 Georgia。同级元素用同一种。 */
     :root{
-      --f-serif:'Noto Serif SC','Songti SC','STSong',serif;
-      --f-sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+      --f-serif:'HLOS Serif','Noto Serif SC','Songti SC','STSong',serif;
+      --f-sans:'HLOS Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
       --f-latin:Georgia,'Times New Roman',var(--f-serif);
     }
     html,body,.font-sans,button,input,select,textarea{font-family:var(--f-sans);}
@@ -530,12 +541,12 @@
       <!-- 1. HERO SECTION -->
       <section id="about" class="relative min-h-[88vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 overflow-hidden">
         <div class="absolute inset-0 z-0">
-          <img 
-            src="images/img01.jpg" 
+          <picture><source media="(max-width:480px)" srcset="images/hero-m.webp" type="image/webp"><img fetchpriority="high"
+            src="images/hero.webp" 
             alt="启思摘星 · 人生系统主理人计划 Her Life OS" 
             class="w-full h-full object-cover object-right lg:object-center"
             onerror="this.style.display='none'; document.getElementById('hero-fallback-css').classList.remove('hidden')"
-          />
+          /></picture>
           <div id="hero-fallback-css" class="hidden absolute inset-0 bg-gradient-to-tr from-[#FAF5EE] via-[#F5ECE0] to-[#FAF5EE]"></div>
           <div class="hero-overlay absolute inset-0"></div>
         </div>
@@ -607,7 +618,7 @@
       <!-- 2.5 🌱 起点：为什么会有 Her Life OS -->
       <section id="origin" class="py-24 max-w-2xl mx-auto px-4 sm:px-6">
         <!-- 电脑上用原图；手机上原图里的字太小，改用同样内容的网页文字版 -->
-        <img src="images/img02.jpg" alt="Our Story - 为什么会有 Her Life OS" class="os-img w-full h-auto rounded-2xl shadow-sm border border-[#EBE4DC]"/>
+        <img loading="lazy" decoding="async" src="images/img02.webp" alt="Our Story - 为什么会有 Her Life OS" class="os-img w-full h-auto rounded-2xl shadow-sm border border-[#EBE4DC]"/>
         <div class="os-m">
           <div class="os-eyebrow">OUR STORY</div>
           <div class="os-dot">✦</div>
@@ -699,7 +710,7 @@
               <div class="text-xs uppercase tracking-widest text-custom-accent font-semibold text-center border-b border-[#EBE4DC] pb-3">内在系统领航员</div>
               <div>
                   <div class="overflow-hidden rounded-lg border border-[#EBE4DC] w-full mb-3">
-                    <img src="images/img03.jpg" alt="Maggie Lin" class="w-full h-auto display-block"/>
+                    <img loading="lazy" decoding="async" src="images/img03.jpg" alt="Maggie Lin" class="w-full h-auto display-block"/>
                   </div>
                   <div class="font-serif text-base font-bold text-custom-primary">Maggie Lin</div>
                   <div class="text-xs text-custom-accent font-light mt-0.5">心理探索者</div>
@@ -741,7 +752,7 @@
               <div class="text-xs uppercase tracking-widest text-custom-accent font-semibold text-center border-b border-[#EBE4DC] pb-3">路径系统领航员</div>
               <div>
                   <div class="overflow-hidden rounded-lg border border-[#EBE4DC] w-full mb-3">
-                    <img src="images/img04.jpg" alt="Michelle Jiang" class="w-full h-auto display-block"/>
+                    <img loading="lazy" decoding="async" src="images/img04.jpg" alt="Michelle Jiang" class="w-full h-auto display-block"/>
                   </div>
                   <div class="font-serif text-base font-bold text-custom-primary">Michelle Jiang</div>
                   <div class="text-xs text-custom-accent font-light mt-0.5">商业成长同行者</div>
@@ -783,7 +794,7 @@
               <div class="text-xs uppercase tracking-widest text-custom-accent font-semibold text-center border-b border-[#EBE4DC] pb-3">安全系统领航员</div>
               <div>
                   <div class="overflow-hidden rounded-lg border border-[#EBE4DC] w-full mb-3">
-                    <img src="images/img05.jpg" alt="Moe Zhang" class="w-full h-auto display-block"/>
+                    <img loading="lazy" decoding="async" src="images/img05.jpg" alt="Moe Zhang" class="w-full h-auto display-block"/>
                   </div>
                   <div class="font-serif text-base font-bold text-custom-primary">Moe Zhang</div>
                   <div class="text-xs text-custom-accent font-light mt-0.5">财商规划师</div>
@@ -856,7 +867,7 @@
           <!-- Maggie 卡片 -->
           <div class="bg-white rounded-2xl border border-[#EBE4DC] p-8 text-center space-y-4 shadow-sm hover:border-[#C5A880] transition-colors duration-300" onclick="window.openFounderModal('maggie')" style="cursor:pointer;">
             <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-md mx-auto bg-accent-light">
-              <img src="images/img06.jpg" alt="Maggie Lin" class="w-full h-full object-cover object-top" onerror="var p=this.parentNode;p.classList.add('av-noimg');p.setAttribute('data-n','Maggie');this.remove();"/>
+              <img loading="lazy" decoding="async" src="images/img06.jpg" alt="Maggie Lin" class="w-full h-full object-cover object-top" onerror="var p=this.parentNode;p.classList.add('av-noimg');p.setAttribute('data-n','Maggie');this.remove();"/>
             </div>
             <div>
               <div class="font-serif text-xl font-bold text-custom-primary">Maggie</div>
@@ -869,7 +880,7 @@
           <!-- Michelle 卡片 -->
           <div class="bg-white rounded-2xl border border-[#EBE4DC] p-8 text-center space-y-4 shadow-sm hover:border-[#C5A880] transition-colors duration-300" onclick="window.openFounderModal('michelle')" style="cursor:pointer;">
             <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-md mx-auto bg-accent-light">
-              <img src="images/img07.jpg" alt="Michelle Jiang" class="w-full h-full object-cover" onerror="var p=this.parentNode;p.classList.add('av-noimg');p.setAttribute('data-n','Michelle');this.remove();"/>
+              <img loading="lazy" decoding="async" src="images/img07.jpg" alt="Michelle Jiang" class="w-full h-full object-cover" onerror="var p=this.parentNode;p.classList.add('av-noimg');p.setAttribute('data-n','Michelle');this.remove();"/>
             </div>
             <div>
               <div class="font-serif text-xl font-bold text-custom-primary">Michelle</div>
@@ -882,7 +893,7 @@
           <!-- Moe 卡片(占位) -->
           <div class="bg-white rounded-2xl border border-[#EBE4DC] p-8 text-center space-y-4 shadow-sm hover:border-[#C5A880] transition-colors duration-300" onclick="window.openFounderModal('moe')" style="cursor:pointer;">
             <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-md mx-auto bg-accent-light">
-              <img src="images/img08.jpg" alt="Moe Zhang" class="w-full h-full object-cover" onerror="var p=this.parentNode;p.classList.add('av-noimg');p.setAttribute('data-n','Moe');this.remove();"/>
+              <img loading="lazy" decoding="async" src="images/img08.jpg" alt="Moe Zhang" class="w-full h-full object-cover" onerror="var p=this.parentNode;p.classList.add('av-noimg');p.setAttribute('data-n','Moe');this.remove();"/>
             </div>
             <div>
               <div class="font-serif text-xl font-bold text-custom-primary">Moe</div>
@@ -1182,7 +1193,7 @@
 
         <!-- 微信二维码：把真实二维码图放到 images/wechat-qr-b612.png 即可自动显示；没有时显示占位卡片 -->
         <div class="w-48 h-48 bg-gradient-to-br from-[#F5EFE6] to-[#FAF6EE] mx-auto rounded-xl p-4 border border-[#E5DCD3] shadow-inner flex flex-col items-center justify-center space-y-3 bg-grid-pattern">
-          <img src="images/wechat-qr-b612.png" alt="Her Life OS 微信二维码"
+          <img loading="lazy" decoding="async" src="images/wechat-qr-b612.webp" alt="Her Life OS 微信二维码"
                class="w-32 h-32 rounded bg-white object-contain border border-[#E5DCD3]"
                onerror="this.style.display='none'; document.getElementById('qr-placeholder').style.display='flex';"/>
           <div id="qr-placeholder" class="w-32 h-32 border-2 border-custom-accent p-1.5 rounded bg-white relative" style="display:none;">
@@ -1226,16 +1237,16 @@
   <div class="f-modal-box">
     <div class="f-modal-close"><button onclick="window.closeFounderModal('moe')">关闭 ✕</button></div>
     <article class="cabin">
-      <img class="cb-plant" src="images/cabin/moe-plant.png" alt="" aria-hidden="true"/>
+      <img loading="lazy" decoding="async" class="cb-plant" src="images/cabin/moe-plant.webp" alt="" aria-hidden="true"/>
       <header class="cb-head">
         <div class="cb-l">
           <h3 class="cb-title">我的小屋故事</h3>
           <p class="cb-sub">一方重新认识自己的成长天地</p>
           <p class="cb-quote">真正的安全感，<br/>来自始终拥有选择。</p>
         </div>
-        <img class="cb-portrait" src="images/cabin/moe-portrait.png" alt="Moe Zhang"/>
+        <img loading="lazy" decoding="async" class="cb-portrait" src="images/cabin/moe-portrait.webp" alt="Moe Zhang"/>
         <div class="cb-r">
-          <img class="cb-sign" src="images/cabin/moe-sign.png" alt="Moe Zhang"/>
+          <img loading="lazy" decoding="async" class="cb-sign" src="images/cabin/moe-sign.webp" alt="Moe Zhang"/>
           <ul class="cb-creds"><li>财商规划师</li><li>启思摘星俱乐部联合创始人</li><li>安全系统领航员</li></ul>
           <div class="cb-explore"><b>长期探索</b><span>财商规划<i>｜</i>风险管理<i>｜</i>人生安全系统</span></div>
         </div>
@@ -1246,12 +1257,12 @@
 <div class="cb-row"><div class="cb-k"><span class="cb-n">03</span><svg viewBox="0 0 24 24"><use href="#cbi-home"/></svg><b>真正让我<br/>触动的是</b></div><div class="cb-t"><p><span class="ln">我慢慢发现，很多女性之所以活得累，不是因为事情太多，</span><span class="ln">而是因为太多重要的事情，都没有被提前安排。</span></p><p><span class="ln">钱在账户里。</span><span class="ln">保险在抽屉里。</span><span class="ln">投资在手机里。</span></p><p><span class="ln">可这些工具之间彼此孤立，没有顺序，没有规划，</span><span class="ln">也没有明确地对应未来的人生目标。</span><span class="ln">于是看起来拥有很多，内心却依然不踏实。</span></p><p><span class="ln">而真正让我触动的是：</span><span class="ln">当一个女人开始认真规划自己的未来时，</span><span class="ln">她会发生一种很奇妙的变化。</span><span class="ln">她不再害怕谈钱，也不再把财富管理交给别人。</span><span class="ln">她开始理解家庭资产、理解风险管理、理解保障和规划的意义。</span><span class="ln">那一刻，她获得的不只是财富管理能力，</span><span class="ln">而是一种<em>重新掌控人生的底气</em>。</span></p></div></div>
 <div class="cb-row"><div class="cb-k"><span class="cb-n">04</span><svg viewBox="0 0 24 24"><use href="#cbi-star"/></svg><b>我相信</b></div><div class="cb-t"><p><span class="ln">人生真正的重启，不是换一份工作，不是换一座城市，不是成为另外一个人。</span><span class="ln">而是从混乱走向清晰，从焦虑走向笃定，从被动应对未来，变成主动规划未来。</span></p><p class="cb-big">真正的安全感，来自始终拥有选择。</p></div></div>
       <div class="cb-card">
-        <img src="images/cabin/moe-desk.png" alt="" aria-hidden="true"/>
+        <img loading="lazy" decoding="async" src="images/cabin/moe-desk.webp" alt="" aria-hidden="true"/>
         <div class="cb-c1"><b>我最想陪伴你的方向</b><p><span class="ln">为你的人生建立稳定的财富安全系统，</span><span class="ln">让安全感变成选择的自由，</span><span class="ln">从焦虑走向笃定。</span></p></div>
         <div class="cb-c2"><p>而当一个女人拥有了选择权，<br/>她的人生才真正开始属于自己。</p><span>— Moe</span></div>
       </div>
       <div class="cb-more"><b>更多日常分享</b><a href="https://www.xiaohongshu.com/user/profile/6491717500000000110034a8" target="_blank" rel="noopener">小红书 ·「萌师话保」</a></div>
-      <a class="cb-orig" href="images/story-moe.png" target="_blank" rel="noopener">查看原版长图 →</a>
+      <a class="cb-orig" href="images/story-moe.webp" target="_blank" rel="noopener">查看原版长图 →</a>
     </article>
   </div>
 </div>
@@ -1261,16 +1272,16 @@
   <div class="f-modal-box">
     <div class="f-modal-close"><button onclick="window.closeFounderModal('maggie')">关闭 ✕</button></div>
     <article class="cabin">
-      <img class="cb-plant" src="images/cabin/maggie-plant.png" alt="" aria-hidden="true"/>
+      <img loading="lazy" decoding="async" class="cb-plant" src="images/cabin/maggie-plant.webp" alt="" aria-hidden="true"/>
       <header class="cb-head">
         <div class="cb-l">
           <h3 class="cb-title">我的小屋故事</h3>
           <p class="cb-sub">一方重新认识自己的成长天地</p>
           <p class="cb-quote">幸福不是偶然，<br/>而是一种可以培养的能力。</p>
         </div>
-        <img class="cb-portrait" src="images/cabin/maggie-portrait.png" alt="Maggie Lin"/>
+        <img loading="lazy" decoding="async" class="cb-portrait" src="images/cabin/maggie-portrait.webp" alt="Maggie Lin"/>
         <div class="cb-r">
-          <img class="cb-sign" src="images/cabin/maggie-sign.png" alt="Maggie Lin"/>
+          <img loading="lazy" decoding="async" class="cb-sign" src="images/cabin/maggie-sign.webp" alt="Maggie Lin"/>
           <ul class="cb-creds"><li>心理学与管理硕士｜心理咨询师</li><li>启思摘星俱乐部联合发起人</li><li>15年品牌传播与管理工作经历</li></ul>
           <div class="cb-explore"><b>长期探索</b><span>幸福教育<i>｜</i>家庭成长<i>｜</i>人生系统设计</span></div>
         </div>
@@ -1282,12 +1293,12 @@
 <div class="cb-row"><div class="cb-k"><span class="cb-n">04</span><svg viewBox="0 0 24 24"><use href="#cbi-home"/></svg><b>从自己出发，<br/>重新建立内在系统</b></div><div class="cb-t"><p><span class="ln">这些年，我经历过家人面对疾病时的无力，经历过身份转变带来的失衡，</span><span class="ln">也经历过从企业管理者到创业者、从职场女性到全职妈妈的人生重构。</span><span class="ln">我深深知道，很多女性并不缺能力。</span><span class="ln">她们认真工作，照顾家庭，承担责任，却很少把关注留给自己。</span><span class="ln">而真正决定幸福感的，往往不是我们拥有多少，</span><span class="ln">而是我们是否拥有一个能够支撑自己的内在系统。</span></p></div></div>
 <div class="cb-row"><div class="cb-k"><span class="cb-n">05</span><svg viewBox="0 0 24 24"><use href="#cbi-star"/></svg><b>我相信</b></div><div class="cb-t"><p><span class="ln">成长不是让自己变得更完美，</span><span class="ln">而是在纷繁复杂的人生里，依然能够与自己保持连接，</span><span class="ln">陪自己慢慢长出稳定、柔软而有力量的内在空间。</span><span class="ln"><em>幸福不是偶然，而是一种可以培养的能力。</em></span></p></div></div>
       <div class="cb-card">
-        <img src="images/cabin/maggie-desk.png" alt="" aria-hidden="true"/>
+        <img loading="lazy" decoding="async" src="images/cabin/maggie-desk.webp" alt="" aria-hidden="true"/>
         <div class="cb-c1"><b>我最想陪伴你的方向</b><p><span class="ln">重新建立属于自己的内在系统，</span><span class="ln">找回稳定、幸福与生命的掌控感。</span><span class="ln">让幸福，不再只是偶然发生的事，</span><span class="ln">而是我们可以主动培养的能力。</span></p></div>
         <div class="cb-c2"><p>愿我们一起，<br/>慢慢长出属于自己的<br/>幸福力量。</p><span>— Maggie</span></div>
       </div>
       <div class="cb-more"><b>更多日常分享</b><a href="https://www.xiaohongshu.com/user/profile/541f05fdb4c4d6317a8fc51b" target="_blank" rel="noopener">小红书 ·「Maggie的幸福进化论」</a></div>
-      <a class="cb-orig" href="images/story-maggie.png" target="_blank" rel="noopener">查看原版长图 →</a>
+      <a class="cb-orig" href="images/story-maggie.webp" target="_blank" rel="noopener">查看原版长图 →</a>
     </article>
   </div>
 </div>
@@ -1296,16 +1307,16 @@
   <div class="f-modal-box">
     <div class="f-modal-close"><button onclick="window.closeFounderModal('michelle')">关闭 ✕</button></div>
     <article class="cabin">
-      <img class="cb-plant" src="images/cabin/michelle-plant.png" alt="" aria-hidden="true"/>
+      <img loading="lazy" decoding="async" class="cb-plant" src="images/cabin/michelle-plant.webp" alt="" aria-hidden="true"/>
       <header class="cb-head">
         <div class="cb-l">
           <h3 class="cb-title">我的小屋故事</h3>
           <p class="cb-sub">一方重新认识自己的成长天地</p>
           <p class="cb-quote">成长方向，<br/>比努力更重要。</p>
         </div>
-        <img class="cb-portrait" src="images/cabin/michelle-portrait.png" alt="Michelle Jiang"/>
+        <img loading="lazy" decoding="async" class="cb-portrait" src="images/cabin/michelle-portrait.webp" alt="Michelle Jiang"/>
         <div class="cb-r">
-          <img class="cb-sign" src="images/cabin/michelle-sign.png" alt="Michelle Jiang"/>
+          <img loading="lazy" decoding="async" class="cb-sign" src="images/cabin/michelle-sign.webp" alt="Michelle Jiang"/>
           <ul class="cb-creds"><li>日本国家资格职业咨询师</li><li>东京大学心理学学士｜纽约大学教育学硕士</li><li>15年跨国企业人力资源与管理经验</li><li>启思摘星俱乐部联合创始人</li></ul>
           <div class="cb-explore"><b>长期探索</b><span>职业成长<i>｜</i>人生规划<i>｜</i>第二曲线</span></div>
         </div>
@@ -1317,7 +1328,7 @@
 <div class="cb-row"><div class="cb-k"><span class="cb-n">04</span><svg viewBox="0 0 24 24"><use href="#cbi-home"/></svg><b>于是我开始，<br/>陪伴更多人<br/>找到方向。</b></div><div class="cb-t"><p><span class="ln">于是，我考取了日本国家资格职业咨询师。</span><span class="ln">从2021年起做一对一咨询，至今已陪伴150+人找到职业方向。</span><span class="ln">2023年，我创立了自己的职业咨询公司。</span><span class="ln">这些年，我陪伴过留学生走出初到异国的迷茫，</span><span class="ln">也陪伴过职场人重新找到下一段路的方向。</span><span class="ln">路径感，不是标准答案，而是看清自己手里有什么牌，</span><span class="ln">然后拥有主动选择的底气。</span></p></div></div>
 <div class="cb-row"><div class="cb-k"><span class="cb-n">05</span><svg viewBox="0 0 24 24"><use href="#cbi-star"/></svg><b>我相信</b></div><div class="cb-t"><p><span class="ln">在这个越来越不确定的时代，</span><span class="ln">真正的稳定，不是来自职位，</span><span class="ln">而是来自对自己的理解，</span><span class="ln">以及面对未来依然拥有选择方向的能力。</span><span class="ln"><em>成长方向，比努力更重要。</em></span></p></div></div>
       <div class="cb-card">
-        <img src="images/cabin/michelle-desk.png" alt="" aria-hidden="true"/>
+        <img loading="lazy" decoding="async" src="images/cabin/michelle-desk.webp" alt="" aria-hidden="true"/>
         <div class="cb-c1"><b>我最想陪伴你的方向</b><p><span class="ln">重新看见自己的优势与可能性，</span><span class="ln">找到属于自己的成长路径，</span><span class="ln">让每一步，</span><span class="ln">都走得更清晰、更有力量。</span></p></div>
         <div class="cb-c2"><p>真正的稳定，<br/>不是来自职位，<br/>而是来自对自己的理解，<br/>以及面对未来依然拥有<br/>选择方向的能力。</p><span>— Michelle</span></div>
       </div>

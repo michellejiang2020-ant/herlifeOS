@@ -193,7 +193,7 @@
        ============================================ */
     html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     .font-serif, h1, h2, h3 {
-      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN', 'STSong', 'Hiragino Mincho ProN', Georgia, 'Times New Roman', serif !important;
+      font-family: 'Songti SC', 'HLOS Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN', 'STSong', 'Hiragino Mincho ProN', Georgia, 'Times New Roman', serif !important;
     }
     h1.font-serif { letter-spacing: 0.02em; }
     h2.font-serif, h3.font-serif { letter-spacing: 0.05em; }
