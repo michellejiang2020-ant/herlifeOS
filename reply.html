@@ -147,7 +147,7 @@ function stateOf(m) {
   return st.daysLeft <= SOON_DAYS ? 'soon' : 'active';
 }
 var GUIDE_OPTS = [['all', '全部领航员']].concat(FOUNDERS.map(function (f) { return [f, f]; })).concat([['none', '还没有领航员']]);
-var STATE_OPTS = [['all', '全部状态'], ['taste', '体验会员'], ['trial', '内测会员'], ['member', '正式会员'], ['soon', SOON_DAYS + ' 天内到期'], ['expired', '已到期'], ['unreg', '还没注册']];
+var STATE_OPTS = [['all', '全部状态'], ['taste', '29.9体验会员'], ['trial', '内测会员'], ['member', '正式会员'], ['soon', SOON_DAYS + ' 天内到期'], ['expired', '已到期'], ['unreg', '还没注册']];
 var SORT_OPTS = [['default', '待回信优先'], ['expiry', '到期日（近 → 远）'], ['letter', '最近来信'], ['start', '加入时间（新 → 旧）']];
 
 function matchGuide(m, g) { return g === 'all' || (g === 'none' ? !m.guide : m.guide === g); }
@@ -202,7 +202,7 @@ function memberListHtml() {
     var n = unreplied(x), st = x.status, k = stateOf(x);
     var left = k === 'soon' ? ' <span style="color:var(--warn)">· 还剩 ' + st.daysLeft + ' 天</span>' : '';
     h += '<button class="member" data-a="open" data-c="' + esc(x.code) + '"><div><div class="mname">' + esc(x.note || '（未备注）') + (x.planetName ? ' · 「' + esc(x.planetName) + '」' : '') + '</div>' +
-      '<div class="mmeta">' + (x.email ? esc(x.email) : esc(x.code) + ' · 未注册') + ' · ' + (x.kind === 'taste' ? '体验' : x.kind === 'trial' ? (st && st.trialExtended ? '内测（延期中）' : '内测') : '会员') + ' · ' +
+      '<div class="mmeta">' + (x.email ? esc(x.email) : esc(x.code) + ' · 未注册') + ' · ' + (x.kind === 'taste' ? '29.9体验会员' : x.kind === 'trial' ? (st && st.trialExtended ? '内测（延期中）' : '内测') : '会员') + ' · ' +
       (st ? (st.active ? '第 ' + st.day + ' 天，至 ' + st.expiresAt : '已于 ' + st.expiresAt + ' 到期') : '尚未进入星球') + left +
       (x.guide ? ' · 领航员 ' + esc(x.guide) : '') + '</div></div>' +
       (n ? '<span class="badge">' + n + ' 封待回</span>' : '<span class="badge done">' + (x.letters.length ? '已回复' : '') + '</span>') + '</button>';
@@ -240,7 +240,7 @@ function render() {
 
   h += '<div class="box"><div class="mname" style="margin-bottom:10px">生成新的注册链接</div><div class="row">' +
     '<input id="note" placeholder="备注（例如：小美 / 第一批内测）" style="flex:1;min-width:180px">' +
-    '<select id="kind"><option value="taste">体验会员 · 1 个月</option><option value="trial">内测 · 1 个月</option><option value="member">正式会员 · 12 个月</option></select>' +
+    '<select id="kind"><option value="taste">29.9体验会员</option><option value="trial">内测 · 1 个月</option><option value="member">正式会员 · 12 个月</option></select>' +
     '<button class="btn" data-a="create"' + (S.busy ? ' disabled' : '') + '>生成</button></div>' +
     (S.newCode ? linkBox(regLink(S.newCode)) +
       '<div class="sub">把这条链接发给对方（只能注册一次）。她打开后设置邮箱和密码，会员期从注册那天开始计算。</div>' : '') + '</div>';
@@ -283,7 +283,7 @@ function renderMember(m) {
   }
   h += '</div>';
   // 会员期：内测转正式 / 正式会员续一年，都在原账号上延长
-  h += '<div class="box"><div class="row"><span class="sub" style="margin:0">' + (m.kind === 'taste' ? '体验会员 · ' : m.kind === 'trial' ? '内测会员 · ' : '正式会员 · ') +
+  h += '<div class="box"><div class="row"><span class="sub" style="margin:0">' + (m.kind === 'taste' ? '29.9体验会员 · ' : m.kind === 'trial' ? '内测会员 · ' : '正式会员 · ') +
     (st ? (st.active ? '会员期至 ' + st.expiresAt : '已于 ' + st.expiresAt + ' 到期') : '尚未注册，期限从注册那天开始算') + '</span>' +
     '<button class="ghost" data-a="extend" data-m="12"' + (S.busy ? ' disabled' : '') + '>' + (m.kind === 'taste' ? '转为正式会员（从今天起 12 个月）' : m.kind === 'trial' ? '转为正式会员（+12 个月）' : '续期 12 个月') + '</button></div>' +
     '<div class="sub">还在期内：接在原到期日后面续；已经过期：从今天起重新算。星球、信件、听课记录都保留。</div>' +
