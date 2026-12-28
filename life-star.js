@@ -2,7 +2,7 @@
    纯 2D 画布，不依赖外部库。脚本没运行时，页面显示静态图 images/life-star.webp。 */
 (function () {
   var W = 400, R = 106, CX = 200, CY = 222, TILT = .6, D = Math.PI / 180, TAU = Math.PI * 2;
-  var TURN = 24, SPIN = 8; // 星球转一圈、星星自转一圈的秒数
+  var TURN = 24, SPIN = 5; // 星球转一圈、星星自转一圈的秒数
   var ct = Math.cos(TILT), st = Math.sin(TILT);
   var SERIF = '"HLOS Serif","Noto Serif SC","Songti SC",serif';
   var SANS = '"HLOS Sans","Noto Sans SC","PingFang SC",sans-serif';
@@ -51,15 +51,15 @@
       c.fill();
     }
 
-    function starPath(r) {
-      var w = r * .72, q = r * .09;
+    function starPath(r, w) {
+      var qx = w * .12, qy = r * .09;
       c.beginPath(); c.moveTo(0, -r);
-      c.quadraticCurveTo(q, -q, w, 0); c.quadraticCurveTo(q, q, 0, r);
-      c.quadraticCurveTo(-q, q, -w, 0); c.quadraticCurveTo(-q, -q, 0, -r);
+      c.quadraticCurveTo(qx, -qy, w, 0); c.quadraticCurveTo(qx, qy, 0, r);
+      c.quadraticCurveTo(-qx, qy, -w, 0); c.quadraticCurveTo(-qx, -qy, 0, -r);
       c.closePath();
     }
 
-    // 立着自转的星：四个尖角绕竖轴转，像小陀螺；朝左的面亮，朝右的面深
+    // 混色：n 为 0 是原色，为 1 是 to
     function mix(hex, to, n) {
       var out = 'rgb(';
       for (var i = 0; i < 3; i++) {
@@ -68,29 +68,15 @@
       }
       return out;
     }
+
+    // 自转的星：像薄片一样左右翻面，正面本色，背面浅色
     function spinStar(r, color, spin) {
-      var arms = [0, 1, 2, 3].map(function (i) {
-        var f = spin + i * Math.PI / 2;
-        return { x: r * .76 * Math.sin(f), z: Math.cos(f), side: Math.sin(f) };
-      }).sort(function (m, n) { return m.z - n.z; });
-      function arm(m, dx, dy) {
-        var q = r * .09 * m.side;
-        c.moveTo(dx, dy - r);
-        c.quadraticCurveTo(dx + q, dy - r * .09, dx + m.x, dy);
-        c.quadraticCurveTo(dx + q, dy + r * .09, dx, dy + r);
-        c.closePath();
-      }
-      arms.forEach(function (m) { // 从后往前画色块，比线稿错开一点
-        c.beginPath(); arm(m, 2.5, 2);
-        c.fillStyle = m.side < 0 ? mix(color, [255, 246, 238], -m.side * .34) : mix(color, [70, 35, 35], m.side * .16);
-        c.fill();
-      });
-      // 线稿只描外轮廓：左右两边各取当时最宽的那个尖角
-      var w = Math.max.apply(null, arms.map(function (m) { return m.x; })), q = w * .12;
-      c.beginPath(); c.moveTo(0, -r);
-      c.quadraticCurveTo(q, -r * .09, w, 0); c.quadraticCurveTo(q, r * .09, 0, r);
-      c.quadraticCurveTo(-q, r * .09, -w, 0); c.quadraticCurveTo(-q, -r * .09, 0, -r);
-      c.closePath(); c.strokeStyle = '#6B3F3C'; c.lineJoin = 'round'; c.lineWidth = 1.2; c.stroke();
+      var face = Math.cos(spin), w = Math.max(Math.abs(face) * r * .76, 1.6);
+      c.save(); c.translate(2.5, 2); starPath(r, w); // 色块比线稿错开一点
+      c.fillStyle = face > 0 ? mix(color, [70, 35, 35], .12 * (1 - face)) : mix(color, [255, 246, 238], .62 + .1 * face);
+      c.fill(); c.restore();
+      starPath(r, w);
+      c.strokeStyle = '#6B3F3C'; c.lineWidth = 1.2; c.lineJoin = 'round'; c.stroke();
     }
 
     // 一个字一个字贴在球面上，跟着球转
@@ -105,7 +91,7 @@
         c.globalAlpha = Math.min(1, (m[2] - .16) * 5);
         c.transform(cl, -sl * st, sa * sl, ca * ct + sa * cl * st, m[0], m[1]);
         if (L[i]) { c.font = '600 30px ' + SERIF; c.fillText(L[i], 0, 0); }
-        else { starPath(7); c.fill(); }
+        else { starPath(7, 5); c.fill(); }
         c.restore();
       }
     }
@@ -124,7 +110,7 @@
           var z = o.p[2];
           if ((z > .35) !== front) return;
           var x = o.p[0], y = o.p[1] + 1.5 * Math.sin(t * 1.1 + o.i * 2), r = 31 + 4 * z;
-          var spin = t / SPIN * TAU + o.i * .5;
+          var spin = t / SPIN * TAU + o.i * .7;
           c.save(); c.translate(x, y); spinStar(r, o.s[2], spin); c.restore();
           label(o.s[0], x, y - r - 27, '600 20px ' + SERIF, '#3A2B27', 1.5);
           label(o.s[1], x, y - r - 8, '14px ' + SANS, '#75655D', .3);
@@ -172,7 +158,8 @@
 
     function run() {
       img.parentNode.replaceChild(cv, img);
-      var g = LifeStar(cv), angle = .3, t = 0, last = 0, raf = 0, seen = true, drag = null, push = 0;
+      // t 的起点让三颗星一开始都是展开的（静止时也好看）
+      var g = LifeStar(cv), angle = .3, t = SPIN * .89, last = 0, raf = 0, seen = true, drag = null, push = 0;
       function paint() { g.draw(angle, t); }
       function tick(now) {
         raf = 0;
